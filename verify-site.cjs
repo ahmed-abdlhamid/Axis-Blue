@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const catalog = JSON.parse(fs.readFileSync('catalog.json','utf8'));
 const categories = require('./site-content.cjs');
-const pages = ['index','services','products','about','contact','product'];
+const pages = ['index','services','products','about','contact','product','refund-policy','privacy-policy','terms','shipping-policy','payment-status'];
 let checkedLinks = 0;
 for (const prefix of ['', 'en-']) {
   for (const name of pages) {
@@ -41,7 +41,8 @@ for (const category of categories) assert(catalog.some(p=>p.category===category[
 for (const product of catalog) {
   assert(product.name && product.nameEn,`${product.id}: missing translation`);
   assert(fs.existsSync(product.image),`${product.id}: missing image`);
-  assert(!Object.hasOwn(product,'price') && !Object.hasOwn(product,'stock'),`${product.id}: prohibited commerce fields`);
+  if (Object.hasOwn(product,'price')) assert(Number.isFinite(Number(product.price)) && Number(product.price) > 0, `${product.id}: invalid price`);
+  assert(!Object.hasOwn(product,'stock'),`${product.id}: prohibited stock field`);
   for (const spec of product.specs || []) assert(!/ضمان|warranty/i.test(spec.label+' '+spec.labelEn));
 }
-console.log(`PASS: 12 pages, ${checkedLinks} local asset/link targets, ${catalog.length} unique products, ${categories.length} categories, contact URLs and bilingual metadata.`);
+console.log(`PASS: ${pages.length * 2} pages, ${checkedLinks} local asset/link targets, ${catalog.length} unique products, ${categories.length} categories, contact URLs and bilingual metadata.`);

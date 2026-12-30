@@ -84,7 +84,220 @@ const categories = window.AXIS_CATEGORIES || [];
 const params = new URLSearchParams(location.search);
 const categoryName = category => category ? category[english ? 2 : 1] : text('جميع المنتجات', 'All products');
 const productName = product => english ? product.nameEn : product.name;
+const formatPrice = value => `${Number(value).toLocaleString(english ? 'en-EG' : 'ar-EG', { maximumFractionDigits: 2 })} ${text('ج.م', 'EGP')}`;
 
+// ===== Shopping cart (localStorage) =====
+const CART_KEY = 'axis-cart';
+function readCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter(item => item && item.id && Number(item.qty) > 0 && Number(item.price) > 0) : [];
+  } catch {
+    return [];
+  }
+}
+function writeCart(items) {
+  savePreference(CART_KEY, JSON.stringify(items));
+  updateCartUI();
+}
+function addToCart(product, qty = 1) {
+  if (!product || !(Number(product.price) > 0)) return;
+  const items = readCart();
+  const existing = items.find(item => item.id === product.id);
+  if (existing) {
+    existing.qty = Math.min(99, existing.qty + qty);
+    existing.price = Number(product.price);
+  } else {
+    items.push({
+      id: product.id,
+      code: product.code || '',
+      name: product.name,
+      nameEn: product.nameEn,
+      image: product.image,
+      price: Number(product.price),
+      qty: Math.min(99, qty)
+    });
+  }
+  writeCart(items);
+  openCartDrawer();
+}
+
+const cartToggle = document.querySelector('#cart-toggle');
+const cartDrawer = document.querySelector('#cart-drawer');
+const cartBackdrop = document.querySelector('#cart-backdrop');
+const cartClose = document.querySelector('#cart-close');
+const cartCount = document.querySelector('#cart-count');
+const cartItemsEl = document.querySelector('#cart-items');
+const cartEmptyEl = document.querySelector('#cart-empty');
+const cartFooterEl = document.querySelector('#cart-footer');
+const cartSubtotalEl = document.querySelector('#cart-subtotal');
+const cartViewEl = document.querySelector('#cart-view');
+const checkoutForm = document.querySelector('#checkout-form');
+const checkoutError = document.querySelector('#checkout-error');
+const checkoutSubmit = document.querySelector('#checkout-submit');
+
+function showCartView() {
+  if (!cartViewEl || !checkoutForm) return;
+  cartViewEl.hidden = false;
+  checkoutForm.hidden = true;
+  if (cartFooterEl) cartFooterEl.hidden = readCart().length === 0;
+  if (checkoutError) checkoutError.hidden = true;
+}
+
+function showCheckoutView() {
+  if (!cartViewEl || !checkoutForm || readCart().length === 0) return;
+  cartViewEl.hidden = true;
+  if (cartFooterEl) cartFooterEl.hidden = true;
+  checkoutForm.hidden = false;
+  checkoutForm.querySelector('input[name="first_name"]')?.focus();
+}
+
+function openCartDrawer() {
+  if (!cartDrawer || !cartBackdrop) return;
+  updateCartUI();
+  showCartView();
+  cartDrawer.hidden = false;
+  cartBackdrop.hidden = false;
+  cartToggle?.setAttribute('aria-expanded', 'true');
+  cartClose?.focus();
+}
+
+function closeCartDrawer() {
+  if (!cartDrawer || !cartBackdrop) return;
+  cartDrawer.hidden = true;
+  cartBackdrop.hidden = true;
+  cartToggle?.setAttribute('aria-expanded', 'false');
+}
+
+function updateCartUI() {
+  const items = readCart();
+  const totalQty = items.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+  const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+  if (cartCount) {
+    cartCount.textContent = String(totalQty);
+    cartCount.hidden = totalQty === 0;
+  }
+  if (!cartItemsEl || !cartEmptyEl || !cartFooterEl || !cartSubtotalEl) return;
+  cartEmptyEl.hidden = items.length > 0;
+  if (cartViewEl && !cartViewEl.hidden) cartFooterEl.hidden = items.length === 0;
+  cartSubtotalEl.textContent = formatPrice(subtotal);
+  cartItemsEl.innerHTML = items.map(item => `
+    <div class="cart-item" data-id="${escapeHTML(item.id)}">
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(english ? item.nameEn : item.name)}" width="68" height="68" loading="lazy">
+      <div class="cart-item-info">
+        <h3>${escapeHTML(english ? item.nameEn : item.name)}</h3>
+        <div class="cart-item-meta">${formatPrice(item.price)}</div>
+        <div class="cart-item-controls">
+          <div class="qty-control">
+            <button type="button" data-qty-delta="-1" aria-label="${text('تقليل الكمية', 'Decrease quantity')}">-</button>
+            <span>${item.qty}</span>
+            <button type="button" data-qty-delta="1" aria-label="${text('زيادة الكمية', 'Increase quantity')}">+</button>
+          </div>
+          <button type="button" class="cart-remove" data-remove="true">${text('حذف', 'Remove')}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+if (cartToggle) {
+  cartToggle.addEventListener('click', () => {
+    cartDrawer.hidden ? openCartDrawer() : closeCartDrawer();
+  });
+  cartClose?.addEventListener('click', closeCartDrawer);
+  cartBackdrop?.addEventListener('click', closeCartDrawer);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && cartDrawer && !cartDrawer.hidden) closeCartDrawer();
+  });
+  document.querySelector('#cart-clear')?.addEventListener('click', () => writeCart([]));
+  document.querySelector('#cart-proceed')?.addEventListener('click', showCheckoutView);
+  document.querySelector('#checkout-back')?.addEventListener('click', showCartView);
+
+  cartItemsEl?.addEventListener('click', event => {
+    const row = event.target.closest('.cart-item');
+    if (!row) return;
+    const id = row.dataset.id;
+    const items = readCart();
+    const index = items.findIndex(item => item.id === id);
+    if (index === -1) return;
+    const deltaBtn = event.target.closest('button[data-qty-delta]');
+    if (deltaBtn) {
+      const nextQty = items[index].qty + Number(deltaBtn.dataset.qtyDelta);
+      if (nextQty <= 0) items.splice(index, 1);
+      else items[index].qty = Math.min(99, nextQty);
+      writeCart(items);
+      return;
+    }
+    if (event.target.closest('button[data-remove]')) {
+      items.splice(index, 1);
+      writeCart(items);
+    }
+  });
+
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('.add-to-cart-btn[data-product-id]');
+    if (!btn) return;
+    const product = products.find(p => p.id === btn.dataset.productId);
+    if (product) addToCart(product, 1);
+  });
+
+  checkoutForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const items = readCart();
+    if (items.length === 0) return;
+
+    const formData = new FormData(checkoutForm);
+    const agree = formData.get('agree');
+    const first_name = String(formData.get('first_name') || '').trim();
+    const last_name = String(formData.get('last_name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const phone = String(formData.get('phone') || '').trim();
+    const city = String(formData.get('city') || '').trim();
+    const address = String(formData.get('address') || '').trim();
+    const notes = String(formData.get('notes') || '').trim();
+
+    if (!first_name || !last_name || !email || !phone || !city || !address) {
+      checkoutError.textContent = text('يُرجى ملء جميع الحقول المطلوبة.', 'Please fill in all required fields.');
+      checkoutError.hidden = false;
+      return;
+    }
+    if (!agree) {
+      checkoutError.textContent = text('يُرجى الموافقة على الشروط والأحكام وسياسة الاسترجاع.', 'Please agree to the Terms & Refund Policy.');
+      checkoutError.hidden = false;
+      return;
+    }
+
+    checkoutError.hidden = true;
+    const originalLabel = checkoutSubmit.textContent;
+    checkoutSubmit.disabled = true;
+    checkoutSubmit.textContent = text('جارٍ التحويل لبوابة الدفع…', 'Redirecting to Paymob…');
+
+    try {
+      const response = await fetch('/api/create-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lang: english ? 'en' : 'ar',
+          items: items.map(item => ({ id: item.id, qty: item.qty })),
+          customer: { first_name, last_name, email, phone, city, address, notes }
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.checkout_url) {
+        throw new Error(data?.error || text('تعذّر بدء عملية الدفع.', 'Could not start payment.'));
+      }
+      location.href = data.checkout_url;
+    } catch (error) {
+      checkoutError.textContent = error.message || text('حدث خطأ أثناء الاتصال بالخادم.', 'Connection error.');
+      checkoutError.hidden = false;
+      checkoutSubmit.disabled = false;
+      checkoutSubmit.textContent = originalLabel;
+    }
+  });
+
+  updateCartUI();
+}
+
+// ===== Catalog listing =====
 if (document.querySelector('#catalog-results')) {
   const categoryId = params.get('category');
   if (categoryId) {
@@ -112,9 +325,11 @@ if (document.querySelector('#catalog-results')) {
       document.querySelector('#empty-results').hidden = filtered.length !== 0;
       grid.innerHTML = visible.map(p => {
         const cat = categories.find(c => c[0] === p.category);
-        return `<a class="product-card" href="${pageFile('product')}?product=${p.id}"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(productName(p))}" width="400" height="400" loading="lazy"></div><div class="card-copy"><bdi class="product-code">${escapeHTML(p.code)}</bdi><h3>${escapeHTML(productName(p))}</h3><p>${escapeHTML(cat[english ? 4 : 3])}</p></div></a>`;
+        const hasPrice = Number(p.price) > 0;
+        const priceHtml = hasPrice ? `<p class="product-price">${escapeHTML(formatPrice(p.price))}</p>` : '';
+        const actionHtml = hasPrice ? `<div class="product-card-actions"><button type="button" class="button primary add-to-cart-btn" data-product-id="${escapeHTML(p.id)}">${text('أضف للسلة', 'Add to cart')}</button></div>` : '';
+        return `<div class="product-card-wrap"><a class="product-card" href="${pageFile('product')}?product=${p.id}"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(productName(p))}" width="400" height="400" loading="lazy"></div><div class="card-copy"><bdi class="product-code">${escapeHTML(p.code)}</bdi><h3>${escapeHTML(productName(p))}</h3><p>${escapeHTML(cat[english ? 4 : 3])}</p>${priceHtml}</div></a>${actionHtml}</div>`;
       }).join('');
-      // Keep pagination compact even when browsing the whole catalog.
       const pageNumbers = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, pageCount])].filter(n => n > 0 && n <= pageCount).sort((a,b) => a-b);
       pagination.innerHTML = pageCount > 1 ? pageNumbers.map((n,index) => {
         const gap = index && n - pageNumbers[index - 1] > 1
@@ -142,6 +357,7 @@ if (document.querySelector('#catalog-results')) {
   }
 }
 
+// ===== Product detail =====
 if (document.querySelector('#product-detail')) {
   const detail = document.querySelector('#product-detail');
   const product = products.find(p => p.id === params.get('product'));
@@ -153,7 +369,9 @@ if (document.querySelector('#product-detail')) {
     const description = category[english ? 4 : 3];
     const message = text(`مرحباً AXIS Blue، أود معرفة تفاصيل ${product.name} (الكود: ${product.code}).`,`Hello AXIS Blue, I would like details about ${product.nameEn} (code: ${product.code}).`);
     const whatsapp = 'https://wa.me/201034031505?text=' + encodeURIComponent(message);
-    detail.innerHTML = `<p class="breadcrumb detail-breadcrumb"><a href="${pageFile('products')}">${text('المنتجات','Products')}</a> / <a href="${pageFile('products')}?category=${product.category}">${escapeHTML(categoryName(category))}</a></p><div class="detail-layout"><figure class="detail-image"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(name)}" width="400" height="400"></figure><div class="detail-copy"><p class="intro-label">${escapeHTML(categoryName(category))}</p><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p><dl><div><dt>${text('كود المنتج','Product code')}</dt><dd><bdi>${escapeHTML(product.code || '—')}</bdi></dd></div><div><dt>${text('الفئة','Category')}</dt><dd>${escapeHTML(categoryName(category))}</dd></div></dl><p>${text('المواصفات المذكورة في اسم المنتج تخص هذا الموديل. تواصل معنا لمراجعة ملاءمته لاحتياجات المسبح وتأكيد التفاصيل.','Specifications stated in the product name refer to this model. Contact us to review its suitability for your pool and confirm the details.')}</p><p class="catalog-note">${text('عرض المنتج لا يؤكد توافره لدى المحل. يُرجى التواصل قبل الاتفاق.','This listing does not confirm availability at the shop. Please contact us before making arrangements.')}</p></div></div>`;
+    const hasPrice = Number(product.price) > 0;
+    const buyBox = hasPrice ? `<div class="detail-price-row"><span class="detail-price">${escapeHTML(formatPrice(product.price))}</span><button type="button" class="button primary add-to-cart-btn" data-product-id="${escapeHTML(product.id)}">${text('أضف إلى السلة', 'Add to cart')}</button></div>` : '';
+    detail.innerHTML = `<p class="breadcrumb detail-breadcrumb"><a href="${pageFile('products')}">${text('المنتجات','Products')}</a> / <a href="${pageFile('products')}?category=${product.category}">${escapeHTML(categoryName(category))}</a></p><div class="detail-layout"><figure class="detail-image"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(name)}" width="400" height="400"></figure><div class="detail-copy"><p class="intro-label">${escapeHTML(categoryName(category))}</p><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p>${buyBox}<dl><div><dt>${text('كود المنتج','Product code')}</dt><dd><bdi>${escapeHTML(product.code || '—')}</bdi></dd></div><div><dt>${text('الفئة','Category')}</dt><dd>${escapeHTML(categoryName(category))}</dd></div></dl><p>${text('المواصفات المذكورة في اسم المنتج تخص هذا الموديل. تواصل معنا لمراجعة ملاءمته لاحتياجات حمام السباحة وتأكيد التفاصيل.','Specifications stated in the product name refer to this model. Contact us to review its suitability for your pool and confirm the details.')}</p><p class="catalog-note">${text('عرض المنتج لا يؤكد توافره لدى المحل. يُرجى التواصل قبل الاتفاق.','This listing does not confirm availability at the shop. Please contact us before making arrangements.')}</p></div></div>`;
     const specificationRows = (product.specs || []).map(spec => `<div><dt>${escapeHTML(english ? spec.labelEn : spec.label)}</dt><dd>${escapeHTML(english ? spec.valueEn : spec.value)}</dd></div>`).join('');
     detail.querySelector('dl').insertAdjacentHTML('beforeend', specificationRows);
     document.title = 'AXIS Blue | ' + name;
@@ -165,4 +383,43 @@ if (document.querySelector('#product-detail')) {
     document.querySelector('link[rel="canonical"]').href = canonical.href;
     document.querySelector('meta[property="og:url"]').content = canonical.href;
   }
+}
+
+// ===== Payment status page =====
+const statusCard = document.querySelector('#payment-status-card');
+if (statusCard) {
+  const success = params.get('success') === 'true';
+  const pending = params.get('pending') === 'true';
+  const txnId = params.get('id') || '';
+  const merchantOrderId = params.get('merchant_order_id') || '';
+  const amountCents = Number(params.get('amount_cents') || 0);
+  const currency = params.get('currency') || 'EGP';
+  const message = params.get('data.message') || '';
+
+  let stateClass = 'is-failed';
+  let heading = text('لم تكتمل عملية الدفع', 'Payment was not completed');
+  let summary = text('يمكنك المحاولة مرة أخرى أو التواصل معنا للمساعدة في إتمام طلبك.', 'You can try again or contact us for help completing your order.');
+
+  if (success) {
+    stateClass = 'is-success';
+    heading = text('تم استلام عملية الدفع بنجاح', 'Payment completed successfully');
+    summary = text('شكرًا لطلبك من AXIS Blue. تم تسجيل العملية، وسيتأكد التحديث النهائي تلقائيًا عبر إشعار Paymob.', 'Thank you for ordering from AXIS Blue. Your payment was submitted and final confirmation is verified via Paymob notification.');
+    savePreference(CART_KEY, '[]');
+    updateCartUI();
+  } else if (pending) {
+    stateClass = 'is-pending';
+    heading = text('عملية الدفع قيد المراجعة', 'Payment is pending');
+    summary = text('المعاملة قيد المعالجة حاليًا لدى بوابة الدفع. سيتحدث وضع الطلب تلقائيًا فور التأكيد.', 'Your transaction is currently being processed. Your order status will update automatically once confirmed.');
+  }
+
+  const rows = [];
+  if (merchantOrderId) rows.push([text('رقم الطلب', 'Order reference'), merchantOrderId]);
+  if (txnId) rows.push([text('رقم العملية', 'Transaction ID'), txnId]);
+  if (amountCents > 0) rows.push([text('المبلغ', 'Amount'), `${(amountCents / 100).toFixed(2)} ${currency}`]);
+  if (message) rows.push([text('رسالة البوابة', 'Gateway message'), message]);
+
+  statusCard.className = `status-card ${stateClass}`;
+  statusCard.innerHTML = `<h2>${escapeHTML(heading)}</h2><p>${escapeHTML(summary)}</p>${
+    rows.length ? `<dl>${rows.map(([label, val]) => `<div><dt>${escapeHTML(label)}</dt><dd><bdi>${escapeHTML(val)}</bdi></dd></div>`).join('')}</dl>` : ''
+  }<div class="status-actions"><a class="button primary" href="${pageFile('products')}">${text('العودة للمنتجات', 'Back to products')}</a><a class="button outline" href="${pageFile('contact')}">${text('تواصل معنا', 'Contact us')}</a></div>`;
 }
