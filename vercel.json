@@ -1,4 +1,5 @@
 {
+  "outputDirectory": ".",
   "functions": {
     "api/create-payment.js": {
       "includeFiles": "catalog.json"
