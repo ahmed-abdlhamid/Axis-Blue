@@ -44,9 +44,9 @@ function verifyPaymobHmac(obj, receivedHmac, secret) {
 }
 
 function resolveStatuses(obj) {
-  if (obj.is_refunded) return { payment_status: 'refunded', order_status: 'refunded' };
-  if (obj.is_voided) return { payment_status: 'voided', order_status: 'cancelled' };
-  if (obj.pending) return { payment_status: 'pending', order_status: 'pending' };
+  if (obj.is_refunded) return { payment_status: 'refunded', order_status: 'cancelled' };
+  if (obj.is_voided) return { payment_status: 'cancelled', order_status: 'cancelled' };
+  if (obj.pending) return { payment_status: 'pending', order_status: 'new' };
   if (obj.success && !obj.error_occured) return { payment_status: 'paid', order_status: 'confirmed' };
   return { payment_status: 'failed', order_status: 'cancelled' };
 }

@@ -226,7 +226,7 @@ export default async function handler(req, res) {
         currency: 'EGP',
         gateway: 'paymob',
         payment_status: 'pending',
-        order_status: 'pending'
+        order_status: 'new'
       })
     });
 
