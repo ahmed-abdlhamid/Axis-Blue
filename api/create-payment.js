@@ -192,7 +192,7 @@ export default async function handler(req, res) {
   const siteUrl = (SITE_URL || 'https://axisblue.vercel.app').replace(/\/+$/, '');
   const notificationUrl = `${siteUrl}/api/webhook`;
   const redirectionUrl = `${siteUrl}/${lang === 'en' ? 'en-payment-status.html' : 'payment-status.html'}`;
-  const supabaseBase = SUPABASE_URL.replace(/\/+$/, '');
+  const supabaseBase = SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
   const paymobBase = (process.env.PAYMOB_BASE_URL || 'https://accept.paymob.com').replace(/\/+$/, '');
 
   // 1) Save pending order in Supabase (sb_secret_... in apikey header only).

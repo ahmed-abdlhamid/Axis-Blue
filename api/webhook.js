@@ -135,7 +135,7 @@ export default async function handler(req, res) {
     return sendJson(res, 200, { ok: true, skipped: 'missing merchant_order_id' });
   }
 
-  const supabaseBase = SUPABASE_URL.replace(/\/+$/, '');
+  const supabaseBase = SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
   const updatePayload = {
     status,
     paymob_transaction_id: String(obj.id),
