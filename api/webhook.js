@@ -43,12 +43,20 @@ function verifyPaymobHmac(obj, receivedHmac, secret) {
   return timingSafeEqual(expectedBuf, receivedBuf);
 }
 
-function resolveOrderStatus(obj) {
-  if (obj.is_refunded) return 'refunded';
-  if (obj.is_voided) return 'voided';
-  if (obj.pending) return 'pending';
-  if (obj.success && !obj.error_occured) return 'paid';
-  return 'failed';
+function resolveStatuses(obj) {
+  if (obj.is_refunded) return { payment_status: 'refunded', order_status: 'refunded' };
+  if (obj.is_voided) return { payment_status: 'voided', order_status: 'cancelled' };
+  if (obj.pending) return { payment_status: 'pending', order_status: 'pending' };
+  if (obj.success && !obj.error_occured) return { payment_status: 'paid', order_status: 'confirmed' };
+  return { payment_status: 'failed', order_status: 'cancelled' };
+}
+
+function getSupabaseBase(rawUrl) {
+  try {
+    return new URL(String(rawUrl || '').trim()).origin;
+  } catch {
+    return String(rawUrl || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1.*$/i, '');
+  }
 }
 
 function supabaseHeaders() {
@@ -58,7 +66,7 @@ function supabaseHeaders() {
   };
 }
 
-async function sendTelegramAlert({ merchantOrderId, status, amountCents, currency, transactionId }) {
+async function sendTelegramAlert({ orderNumber, paymentStatus, amountCents, currency, transactionId }) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
@@ -66,8 +74,8 @@ async function sendTelegramAlert({ merchantOrderId, status, amountCents, currenc
   const amount = (Number(amountCents || 0) / 100).toFixed(2);
   const text = [
     `AXIS Blue Order Update`,
-    `Order: ${merchantOrderId}`,
-    `Status: ${status.toUpperCase()}`,
+    `Order: ${orderNumber}`,
+    `Status: ${paymentStatus.toUpperCase()}`,
     `Amount: ${amount} ${currency || 'EGP'}`,
     `Paymob Txn: ${transactionId ?? 'N/A'}`
   ].join('\n');
@@ -123,33 +131,37 @@ export default async function handler(req, res) {
     return sendJson(res, 401, { error: 'Invalid HMAC signature.' });
   }
 
-  const status = resolveOrderStatus(obj);
-  const merchantOrderId =
+  const { payment_status: paymentStatus, order_status: orderStatus } = resolveStatuses(obj);
+  const orderNumber =
     obj.order?.merchant_order_id ||
     obj.merchant_order_id ||
     obj.payment_key_claims?.extra?.special_reference ||
     '';
 
-  if (!merchantOrderId) {
+  if (!orderNumber) {
     console.warn('Paymob webhook missing merchant_order_id for transaction:', obj.id);
     return sendJson(res, 200, { ok: true, skipped: 'missing merchant_order_id' });
   }
 
-  let supabaseBase = '';
-  try {
-    supabaseBase = new URL(SUPABASE_URL.trim()).origin;
-  } catch {
-    supabaseBase = SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1.*$/i, '');
-  }
+  const supabaseBase = getSupabaseBase(SUPABASE_URL);
+  const nowIso = new Date().toISOString();
+  const paymentMethod = obj.source_data?.sub_type || obj.source_data?.type || null;
+
   const updatePayload = {
-    status,
-    paymob_transaction_id: String(obj.id),
-    paymob_order_id: obj.order?.id ? String(obj.order.id) : null
+    payment_status: paymentStatus,
+    order_status: orderStatus,
+    gateway: 'paymob',
+    gateway_transaction_id: String(obj.id),
+    gateway_order_id: obj.order?.id ? String(obj.order.id) : null,
+    payment_method: paymentMethod,
+    raw_webhook: body,
+    updated_at: nowIso,
+    ...(paymentStatus === 'paid' ? { paid_at: nowIso } : {})
   };
 
   try {
     const updateRes = await fetch(
-      `${supabaseBase}/rest/v1/orders?merchant_order_id=eq.${encodeURIComponent(merchantOrderId)}`,
+      `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`,
       {
         method: 'PATCH',
         headers: supabaseHeaders(),
@@ -169,8 +181,8 @@ export default async function handler(req, res) {
 
   // Optional Telegram alert (inactive until TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID are set).
   await sendTelegramAlert({
-    merchantOrderId,
-    status,
+    orderNumber,
+    paymentStatus,
     amountCents: obj.amount_cents,
     currency: obj.currency,
     transactionId: obj.id
@@ -178,7 +190,8 @@ export default async function handler(req, res) {
 
   return sendJson(res, 200, {
     ok: true,
-    merchant_order_id: merchantOrderId,
-    status
+    order_number: orderNumber,
+    payment_status: paymentStatus,
+    order_status: orderStatus
   });
 }

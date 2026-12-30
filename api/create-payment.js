@@ -24,6 +24,14 @@ function getIntegrationIds() {
     .filter(value => Number.isInteger(value) && value > 0);
 }
 
+function getSupabaseBase(rawUrl) {
+  try {
+    return new URL(String(rawUrl || '').trim()).origin;
+  } catch {
+    return String(rawUrl || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1.*$/i, '');
+  }
+}
+
 function supabaseHeaders(extra = {}) {
   const secretKey = process.env.SUPABASE_SECRET_KEY || '';
   return {
@@ -173,11 +181,11 @@ export default async function handler(req, res) {
 
     orderItems.push({
       product_id: product.id,
-      product_code: product.code || '',
+      product_code: product.code || null,
       product_name: lang === 'en' ? product.nameEn : product.name,
-      unit_amount_cents: unitAmountCents,
+      unit_price_egp: unitAmountCents / 100,
       quantity,
-      line_total_cents: lineTotalCents
+      line_total_egp: lineTotalCents / 100
     });
 
     paymobItems.push({
@@ -188,36 +196,37 @@ export default async function handler(req, res) {
     });
   }
 
-  const merchantOrderId = `AX-${Date.now()}-${randomBytes(3).toString('hex').toUpperCase()}`;
+  const subtotalEgp = totalAmountCents / 100;
+  const shippingEgp = 0;
+  const totalEgp = subtotalEgp + shippingEgp;
+  const orderNumber = `AX-${Date.now()}-${randomBytes(3).toString('hex').toUpperCase()}`;
   const siteUrl = (SITE_URL || 'https://axisblue.vercel.app').replace(/\/+$/, '');
   const notificationUrl = `${siteUrl}/api/webhook`;
   const redirectionUrl = `${siteUrl}/${lang === 'en' ? 'en-payment-status.html' : 'payment-status.html'}`;
-  let supabaseBase = '';
-  try {
-    supabaseBase = new URL(SUPABASE_URL.trim()).origin;
-  } catch {
-    supabaseBase = SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1.*$/i, '');
-  }
+  const supabaseBase = getSupabaseBase(SUPABASE_URL);
   const paymobBase = (process.env.PAYMOB_BASE_URL || 'https://accept.paymob.com').replace(/\/+$/, '');
 
-  // 1) Save pending order in Supabase (sb_secret_... in apikey header only).
+  // 1) Save pending order in Supabase using exact table schema.
   let savedOrder = null;
   try {
     const orderRes = await fetch(`${supabaseBase}/rest/v1/orders`, {
       method: 'POST',
       headers: supabaseHeaders({ Prefer: 'return=representation' }),
       body: JSON.stringify({
-        merchant_order_id: merchantOrderId,
-        status: 'pending',
-        currency: 'EGP',
-        amount_cents: totalAmountCents,
+        order_number: orderNumber,
         customer_name: `${firstName} ${lastName}`,
-        customer_email: email,
         customer_phone: phone,
-        shipping_city: city,
+        customer_email: email,
         shipping_address: address,
+        shipping_city: city,
         notes: notes || null,
-        language: lang
+        subtotal_egp: subtotalEgp,
+        shipping_egp: shippingEgp,
+        total_egp: totalEgp,
+        currency: 'EGP',
+        gateway: 'paymob',
+        payment_status: 'pending',
+        order_status: 'pending'
       })
     });
 
@@ -242,9 +251,9 @@ export default async function handler(req, res) {
             product_id: item.product_id,
             product_code: item.product_code,
             product_name: item.product_name,
-            unit_price_cents: item.unit_amount_cents,
+            unit_price_egp: item.unit_price_egp,
             quantity: item.quantity,
-            line_total_cents: item.line_total_cents
+            line_total_egp: item.line_total_egp
           }))
         )
       });
@@ -287,7 +296,7 @@ export default async function handler(req, res) {
           floor: 'NA',
           state: city
         },
-        special_reference: merchantOrderId,
+        special_reference: orderNumber,
         notification_url: notificationUrl,
         redirection_url: redirectionUrl
       })
@@ -297,11 +306,15 @@ export default async function handler(req, res) {
     if (!paymobRes.ok || !paymobData?.client_secret) {
       console.error('Paymob intention error:', paymobRes.status, paymobData);
       await fetch(
-        `${supabaseBase}/rest/v1/orders?merchant_order_id=eq.${encodeURIComponent(merchantOrderId)}`,
+        `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`,
         {
           method: 'PATCH',
           headers: supabaseHeaders(),
-          body: JSON.stringify({ status: 'failed' })
+          body: JSON.stringify({
+            payment_status: 'failed',
+            order_status: 'cancelled',
+            updated_at: new Date().toISOString()
+          })
         }
       ).catch(() => {});
 
@@ -318,16 +331,17 @@ export default async function handler(req, res) {
 
     if (paymobIntentionId) {
       await fetch(
-        `${supabaseBase}/rest/v1/orders?merchant_order_id=eq.${encodeURIComponent(merchantOrderId)}`,
+        `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`,
         {
           method: 'PATCH',
           headers: supabaseHeaders(),
           body: JSON.stringify({
-            paymob_intention_id: String(paymobIntentionId)
+            gateway_order_id: String(paymobIntentionId),
+            updated_at: new Date().toISOString()
           })
         }
       ).catch(err => {
-        console.warn('Could not store paymob_intention_id:', err);
+        console.warn('Could not store gateway_order_id:', err);
       });
     }
 
@@ -336,7 +350,7 @@ export default async function handler(req, res) {
     )}&clientSecret=${encodeURIComponent(clientSecret)}`;
 
     return sendJson(res, 200, {
-      order_id: merchantOrderId,
+      order_id: orderNumber,
       amount_cents: totalAmountCents,
       currency: 'EGP',
       checkout_url: checkoutUrl
