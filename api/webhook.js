@@ -66,20 +66,56 @@ function supabaseHeaders() {
   };
 }
 
-async function sendTelegramAlert({ orderNumber, paymentStatus, amountCents, currency, transactionId, warning }) {
+function formatPaymentStatusAr(status) {
+  const map = {
+    paid: '✅ مدفوع (Paid)',
+    pending: '⏳ قيد المراجعة (Pending)',
+    failed: '❌ فشل الدفع (Failed)',
+    cancelled: '🚫 ملغي (Cancelled)',
+    refunded: '↩️ مسترد (Refunded)'
+  };
+  return map[status] || String(status || '').toUpperCase();
+}
+
+async function sendTelegramAlert({
+  orderNumber,
+  paymentStatus,
+  amountCents,
+  currency,
+  transactionId,
+  customer,
+  items,
+  warning
+}) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
 
   const amount = (Number(amountCents || 0) / 100).toFixed(2);
   const lines = [
-    `AXIS Blue Order Update`,
-    `Order: ${orderNumber}`,
-    `Status: ${paymentStatus.toUpperCase()}`,
-    `Amount: ${amount} ${currency || 'EGP'}`,
-    `Paymob Txn: ${transactionId ?? 'N/A'}`
+    `🛒 طلب جديد — AXIS Blue`,
+    `رقم الطلب: ${orderNumber}`,
+    `الحالة: ${formatPaymentStatusAr(paymentStatus)}`,
+    `المبلغ: ${amount} ${currency || 'EGP'}`
   ];
-  if (warning) lines.push(`Warning: ${warning}`);
+
+  if (customer?.customer_name) lines.push(`العميل: ${customer.customer_name}`);
+  if (customer?.customer_phone) lines.push(`الهاتف: ${customer.customer_phone}`);
+  const locationParts = [customer?.shipping_city, customer?.shipping_address].filter(Boolean);
+  if (locationParts.length > 0) lines.push(`العنوان: ${locationParts.join(' — ')}`);
+
+  if (Array.isArray(items) && items.length > 0) {
+    lines.push('', 'المنتجات:');
+    items.forEach((item, index) => {
+      const code = item.product_code ? ` (${item.product_code})` : '';
+      const qty = Number(item.quantity || 1);
+      const lineTotal = Number(item.line_total_egp || 0).toFixed(2);
+      lines.push(`${index + 1}. ${item.product_name}${code} × ${qty} — ${lineTotal} EGP`);
+    });
+  }
+
+  lines.push('', `Paymob Txn: ${transactionId ?? 'N/A'}`);
+  if (warning) lines.push(`⚠️ تحذير: ${warning}`);
 
   await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: 'POST',
@@ -147,11 +183,11 @@ export default async function handler(req, res) {
   const supabaseBase = getSupabaseBase(SUPABASE_URL);
   const orderQueryUrl = `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`;
 
-  // 1) Fetch existing order for idempotency & amount verification.
+  // 1) Fetch existing order (plus customer details for Telegram alert).
   let existingOrder = null;
   try {
     const lookupRes = await fetch(
-      `${orderQueryUrl}&select=order_number,total_egp,currency,payment_status,order_status,gateway_transaction_id&limit=1`,
+      `${orderQueryUrl}&select=id,order_number,customer_name,customer_phone,shipping_city,shipping_address,total_egp,currency,payment_status,order_status,gateway_transaction_id&limit=1`,
       { method: 'GET', headers: supabaseHeaders() }
     );
     if (!lookupRes.ok) {
@@ -171,7 +207,7 @@ export default async function handler(req, res) {
     return sendJson(res, 200, { ok: true, skipped: 'order_not_found' });
   }
 
-  // 2) Idempotency: ignore duplicate paid callbacks (or already processed identical transaction)
+  // 2) Idempotency: ignore duplicate paid callbacks (or already processed identical transaction).
   const incomingTxnId = String(obj.id);
   if (
     existingOrder.payment_status === 'paid' &&
@@ -234,13 +270,31 @@ export default async function handler(req, res) {
     return sendJson(res, 502, { error: 'Database update error.' });
   }
 
-  // Optional Telegram alert (inactive until TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID are set).
+  // 4) Fetch order_items so Telegram alert includes every product & quantity.
+  let orderItems = [];
+  if (existingOrder.id && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    try {
+      const itemsRes = await fetch(
+        `${supabaseBase}/rest/v1/order_items?order_id=eq.${encodeURIComponent(existingOrder.id)}&select=product_name,product_code,quantity,line_total_egp`,
+        { method: 'GET', headers: supabaseHeaders() }
+      );
+      if (itemsRes.ok) {
+        const fetched = await itemsRes.json();
+        if (Array.isArray(fetched)) orderItems = fetched;
+      }
+    } catch (err) {
+      console.warn('Could not load order_items for Telegram alert:', err);
+    }
+  }
+
   await sendTelegramAlert({
     orderNumber,
     paymentStatus,
     amountCents: obj.amount_cents,
     currency: obj.currency,
     transactionId: obj.id,
+    customer: existingOrder,
+    items: orderItems,
     warning
   });
 
