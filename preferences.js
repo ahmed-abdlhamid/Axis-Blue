@@ -8,3 +8,15 @@ try {
 } catch {
   document.documentElement.dataset.theme = 'light';
 }
+
+// Vercel Web Analytics & Speed Insights (served from same origin; preserves strict CSP script-src 'self').
+if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  for (const src of ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js']) {
+    const script = document.createElement('script');
+    script.defer = true;
+    script.src = src;
+    document.head.appendChild(script);
+  }
+}
