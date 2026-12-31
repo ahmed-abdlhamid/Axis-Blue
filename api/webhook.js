@@ -66,24 +66,25 @@ function supabaseHeaders() {
   };
 }
 
-async function sendTelegramAlert({ orderNumber, paymentStatus, amountCents, currency, transactionId }) {
+async function sendTelegramAlert({ orderNumber, paymentStatus, amountCents, currency, transactionId, warning }) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
 
   const amount = (Number(amountCents || 0) / 100).toFixed(2);
-  const text = [
+  const lines = [
     `AXIS Blue Order Update`,
     `Order: ${orderNumber}`,
     `Status: ${paymentStatus.toUpperCase()}`,
     `Amount: ${amount} ${currency || 'EGP'}`,
     `Paymob Txn: ${transactionId ?? 'N/A'}`
-  ].join('\n');
+  ];
+  if (warning) lines.push(`Warning: ${warning}`);
 
   await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, text })
+    body: JSON.stringify({ chat_id: chatId, text: lines.join('\n') })
   }).catch(err => {
     console.warn('Telegram alert failed:', err);
   });
@@ -131,7 +132,7 @@ export default async function handler(req, res) {
     return sendJson(res, 401, { error: 'Invalid HMAC signature.' });
   }
 
-  const { payment_status: paymentStatus, order_status: orderStatus } = resolveStatuses(obj);
+  let { payment_status: paymentStatus, order_status: orderStatus } = resolveStatuses(obj);
   const orderNumber =
     obj.order?.merchant_order_id ||
     obj.merchant_order_id ||
@@ -144,6 +145,63 @@ export default async function handler(req, res) {
   }
 
   const supabaseBase = getSupabaseBase(SUPABASE_URL);
+  const orderQueryUrl = `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`;
+
+  // 1) Fetch existing order for idempotency & amount verification.
+  let existingOrder = null;
+  try {
+    const lookupRes = await fetch(
+      `${orderQueryUrl}&select=order_number,total_egp,currency,payment_status,order_status,gateway_transaction_id&limit=1`,
+      { method: 'GET', headers: supabaseHeaders() }
+    );
+    if (!lookupRes.ok) {
+      const lookupErr = await lookupRes.text();
+      console.error('Supabase order lookup failed:', lookupRes.status, lookupErr);
+      return sendJson(res, 502, { error: 'Failed to read order record.' });
+    }
+    const rows = await lookupRes.json();
+    existingOrder = Array.isArray(rows) ? rows[0] : null;
+  } catch (error) {
+    console.error('Supabase webhook lookup error:', error);
+    return sendJson(res, 502, { error: 'Database lookup error.' });
+  }
+
+  if (!existingOrder) {
+    console.warn('Paymob webhook order not found:', orderNumber);
+    return sendJson(res, 200, { ok: true, skipped: 'order_not_found' });
+  }
+
+  // 2) Idempotency: ignore duplicate paid callbacks (or already processed identical transaction)
+  const incomingTxnId = String(obj.id);
+  if (
+    existingOrder.payment_status === 'paid' &&
+    (paymentStatus === 'paid' || paymentStatus === 'pending' || paymentStatus === 'failed')
+  ) {
+    return sendJson(res, 200, { ok: true, idempotent: true, order_number: orderNumber });
+  }
+  if (
+    existingOrder.gateway_transaction_id === incomingTxnId &&
+    existingOrder.payment_status === paymentStatus
+  ) {
+    return sendJson(res, 200, { ok: true, idempotent: true, order_number: orderNumber });
+  }
+
+  // 3) Amount & currency integrity check before confirming a paid order.
+  let warning = null;
+  if (paymentStatus === 'paid') {
+    const expectedCents = Math.round(Number(existingOrder.total_egp) * 100);
+    const receivedCents = Number(obj.amount_cents);
+    const expectedCurrency = String(existingOrder.currency || 'EGP').toUpperCase();
+    const receivedCurrency = String(obj.currency || '').toUpperCase();
+
+    if (expectedCurrency !== receivedCurrency || expectedCents !== receivedCents) {
+      warning = `Amount/currency mismatch: expected ${expectedCents} ${expectedCurrency}, got ${receivedCents} ${receivedCurrency}`;
+      console.error('Paymob webhook mismatch for order', orderNumber, warning);
+      paymentStatus = 'failed';
+      orderStatus = 'cancelled';
+    }
+  }
+
   const nowIso = new Date().toISOString();
   const paymentMethod = obj.source_data?.sub_type || obj.source_data?.type || null;
 
@@ -151,7 +209,7 @@ export default async function handler(req, res) {
     payment_status: paymentStatus,
     order_status: orderStatus,
     gateway: 'paymob',
-    gateway_transaction_id: String(obj.id),
+    gateway_transaction_id: incomingTxnId,
     gateway_order_id: obj.order?.id ? String(obj.order.id) : null,
     payment_method: paymentMethod,
     raw_webhook: body,
@@ -160,14 +218,11 @@ export default async function handler(req, res) {
   };
 
   try {
-    const updateRes = await fetch(
-      `${supabaseBase}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`,
-      {
-        method: 'PATCH',
-        headers: supabaseHeaders(),
-        body: JSON.stringify(updatePayload)
-      }
-    );
+    const updateRes = await fetch(orderQueryUrl, {
+      method: 'PATCH',
+      headers: supabaseHeaders(),
+      body: JSON.stringify(updatePayload)
+    });
 
     if (!updateRes.ok) {
       const errText = await updateRes.text();
@@ -185,13 +240,15 @@ export default async function handler(req, res) {
     paymentStatus,
     amountCents: obj.amount_cents,
     currency: obj.currency,
-    transactionId: obj.id
+    transactionId: obj.id,
+    warning
   });
 
   return sendJson(res, 200, {
     ok: true,
     order_number: orderNumber,
     payment_status: paymentStatus,
-    order_status: orderStatus
+    order_status: orderStatus,
+    ...(warning ? { mismatch: true } : {})
   });
 }

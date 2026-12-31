@@ -4,6 +4,70 @@ import { join } from 'node:path';
 
 let catalogMapCache = null;
 
+// Lightweight per-instance fallback rate limit store (used when Upstash Redis isn't configured).
+const memoryRateStore = new Map();
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_SEC = 60;
+
+function getClientIp(req) {
+  const cfIp = req.headers?.['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) return cfIp.trim();
+  const forwarded = req.headers?.['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+async function checkRateLimit(ip) {
+  const key = `axis:rl:checkout:${ip}`;
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  // Distributed rate limit via Upstash Redis REST API (optional, zero npm deps).
+  if (upstashUrl && upstashToken) {
+    try {
+      const base = upstashUrl.replace(/\/+$/, '');
+      const res = await fetch(`${base}/pipeline`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${upstashToken}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify([
+          ['INCR', key],
+          ['EXPIRE', key, RATE_LIMIT_WINDOW_SEC, 'NX']
+        ])
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const count = Number(data?.[0]?.result || 0);
+        return { allowed: count <= RATE_LIMIT_MAX, count };
+      }
+    } catch (error) {
+      console.warn('Upstash rate limit check failed, falling back to memory:', error);
+    }
+  }
+
+  // Fallback in-memory sliding window per serverless instance.
+  const now = Date.now();
+  const windowMs = RATE_LIMIT_WINDOW_SEC * 1000;
+  const timestamps = (memoryRateStore.get(key) || []).filter(ts => now - ts < windowMs);
+  timestamps.push(now);
+  memoryRateStore.set(key, timestamps);
+
+  // Periodic cleanup to avoid unbounded memory growth on warm instances.
+  if (memoryRateStore.size > 500) {
+    for (const [k, list] of memoryRateStore.entries()) {
+      const fresh = list.filter(ts => now - ts < windowMs);
+      if (fresh.length === 0) memoryRateStore.delete(k);
+      else memoryRateStore.set(k, fresh);
+    }
+  }
+
+  return { allowed: timestamps.length <= RATE_LIMIT_MAX, count: timestamps.length };
+}
+
 function getCatalogMap() {
   if (catalogMapCache) return catalogMapCache;
   const raw = readFileSync(join(process.cwd(), 'catalog.json'), 'utf8');
@@ -65,6 +129,16 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return sendJson(res, 405, { error: 'Method not allowed' });
+  }
+
+  // Rate limit per IP before touching Supabase or Paymob.
+  const clientIp = getClientIp(req);
+  const rate = await checkRateLimit(clientIp);
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(RATE_LIMIT_WINDOW_SEC));
+    return sendJson(res, 429, {
+      error: 'Too many requests. Please wait a minute and try again.'
+    });
   }
 
   const {
