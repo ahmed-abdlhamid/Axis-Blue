@@ -1,75 +1,56 @@
-/* arabic */
+/* Readex Pro — unified Arabic + Latin geometric sans */
 @font-face {
-  font-family: 'Zain';
+  font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 400;
-  font-display: block;
-  src: url(assets/fonts/Zain-400-arabic.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  font-display: swap;
+  src: url(assets/fonts/ReadexPro-400.woff2) format('woff2');
 }
-/* latin */
 @font-face {
-  font-family: 'Zain';
+  font-family: 'Readex Pro';
   font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url(assets/fonts/Zain-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/ReadexPro-500.woff2) format('woff2');
 }
-/* arabic */
 @font-face {
-  font-family: 'Zain';
+  font-family: 'Readex Pro';
   font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url(assets/fonts/Zain-700-arabic.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/ReadexPro-600.woff2) format('woff2');
 }
-/* latin */
 @font-face {
-  font-family: 'Zain';
+  font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 700;
-  font-display: block;
-  src: url(assets/fonts/Zain-700-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+  src: url(assets/fonts/ReadexPro-700.woff2) format('woff2');
 }
-/* arabic */
-@font-face {
-  font-family: 'Zain';
-  font-style: normal;
-  font-weight: 800;
-  font-display: block;
-  src: url(assets/fonts/Zain-800-arabic.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-/* latin */
-@font-face {
-  font-family: 'Zain';
-  font-style: normal;
-  font-weight: 800;
-  font-display: block;
-  src: url(assets/fonts/Zain-800-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 
 :root{
- --blue:#187BD1;--navy:#2F5278;--bg:#fbfdff;--panel:#fff;--tint:#edf5fc;
- --ink:#2F5278;--muted:#536b83;--line:#d7e4f0;--control-line:#7d94ab;--white:#fff;--green:#25d366;
- --hover:#e4f1ff;--link:#146ab4;--contact-neutral:#555e68;--radius:16px;--section-space:clamp(32px,4vw,52px);
- --body-size:clamp(17px,calc(16.5px + .12vw),18px);--secondary-size:clamp(15px,calc(14.5px + .12vw),16px);
+ --blue:#0e7ad6;--aqua:#0891a8;--navy:#163858;--bg:#f8fbfe;--panel:#fff;--tint:#eaf4fb;
+ --ink:#163858;--muted:#4f6882;--line:#d5e4f0;--control-line:#7892ab;--white:#fff;
+ --wa:#15803d;--wa-tint:#e6f7ee;--wa-bright:#22c55e;
+ --hover:#e4f1fc;--link:#0d68b8;--contact-neutral:#555e68;--radius:16px;--section-space:clamp(36px,4.2vw,58px);
+ --body-size:clamp(15.5px,calc(15px + .12vw),16.5px);--secondary-size:clamp(14px,calc(13.5px + .08vw),14.5px);
+ --shadow-card:0 1px 2px rgba(15,48,80,.04),0 8px 24px rgba(15,48,80,.05);
+ --shadow-hover:0 6px 24px rgba(14,122,214,.14),0 2px 6px rgba(15,48,80,.06);
  color-scheme:light;
 }
 :root[data-theme="dark"]{
- --bg:#101d2d;--panel:#18293d;--tint:#1b3048;--ink:#edf5ff;--muted:#b6c8dd;
- --line:#324960;--control-line:#6d86a0;--hover:#254362;--link:#9ed1ff;--contact-neutral:#c4ceda;color-scheme:dark;
+ --bg:#0d1a28;--panel:#142537;--tint:#162d44;--ink:#eef6ff;--muted:#adc2d8;
+ --line:#284159;--control-line:#5e7994;--hover:#1e3a56;--link:#8fd0ff;--contact-neutral:#c4ceda;
+ --wa:#4ade80;--wa-tint:#123828;--aqua:#38bdf8;
+ --shadow-card:0 2px 12px rgba(0,0,0,.22);
+ --shadow-hover:0 10px 28px rgba(14,122,214,.22);
+ color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Zain,Tahoma,sans-serif;font-size:var(--body-size);line-height:1.75}
-html[lang="en"] body{line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,system-ui,sans-serif;font-size:var(--body-size);line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums lining-nums}
+html[lang="en"] body{line-height:1.62;letter-spacing:-0.01em}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button,a,input,select{-webkit-tap-highlight-color:transparent}
@@ -579,4 +560,70 @@ html[dir="ltr"] .cart-drawer{box-shadow:12px 0 36px rgba(9,24,40,.18)}
  .cart-footer-actions{grid-template-columns:1fr}
  .status-card{padding:22px}
  .footer-policies{gap:6px 18px}
+}
+
+/* ===== Design Refresh (design-refresh branch): Pool-luxury craft, Readex Pro, refined hovers ===== */
+h1,h2,h3{letter-spacing:-0.015em}
+html[lang="ar"] :is(h1,h2,h3){letter-spacing:0}
+.phone-number,.product-code,.product-price,.detail-price,.cart-badge,.cart-total strong,.status-card dd{font-variant-numeric:tabular-nums lining-nums}
+
+/* Sticky subtle-glass header */
+.site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+
+/* Elevated Hero Hook */
+.hero{min-height:600px;background:#092036}
+.hero::after{background:linear-gradient(270deg,rgba(7,26,46,.88) 0%,rgba(7,26,46,.74) 38%,rgba(7,26,46,.32) 64%,rgba(7,26,46,.12) 100%)}
+html[lang="en"] .hero::after{background:linear-gradient(90deg,rgba(7,26,46,.88) 0%,rgba(7,26,46,.74) 38%,rgba(7,26,46,.32) 64%,rgba(7,26,46,.12) 100%)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;margin-bottom:18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e6f4ff;font-size:13.5px;font-weight:500}
+.hero h1{font-weight:700;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.hero-cta-primary{background:linear-gradient(135deg,#0e7ad6 0%,#0891a8 100%)!important;border-color:rgba(255,255,255,.32)!important;box-shadow:0 8px 24px rgba(14,122,214,.38);transition:transform .2s,box-shadow .2s,filter .2s}
+.hero-cta-primary:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,145,168,.46);filter:brightness(1.06)}
+.hero-cta-wa{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .2s,background .2s,border-color .2s,color .2s}
+.hero-cta-wa svg.ico{color:#4ade80;transition:color .2s,transform .2s}
+.hero-cta-wa:is(:hover,:focus-visible){background:#16a34a!important;border-color:#4ade80!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,163,74,.36)}
+.hero-cta-wa:is(:hover,:focus-visible) svg.ico{color:#fff;transform:scale(1.08)}
+
+/* Refined aquatic card lift */
+.category-card,.product-card,.service-grid article,.service-detail{box-shadow:var(--shadow-card);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.category-card:hover,.product-card:hover,.service-grid article:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--shadow-hover)}
+.category-image,.product-image{border-color:rgba(21,64,104,.09)}
+.service-symbol{border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);transition:transform .22s ease,background .22s ease}
+.service-grid article:hover .service-symbol{transform:scale(1.06);background:color-mix(in srgb,var(--blue) 14%,var(--panel))}
+
+/* Branded hover effects: WhatsApp (emerald), Phone (aquatic blue), utility buttons (teal lift) */
+.header-contact .icon-button.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important;border-color:var(--wa)!important;background:var(--wa-tint)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(21,128,61,.16)!important}
+.header-contact .icon-button:not(.whatsapp):is(:hover,:focus-visible){color:var(--blue)!important;border-color:var(--blue)!important;background:var(--hover)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,122,214,.16)!important}
+.preference-button:is(:hover,:focus-visible),.menu-toggle:is(:hover,:focus-visible){transform:translateY(-1px)}
+.contact-links a.whatsapp:is(:hover,:focus-visible),.contact-action.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important}
+.contact-links a.whatsapp:is(:hover,:focus-visible) svg.contact-icon,.contact-action.whatsapp:is(:hover,:focus-visible) svg.contact-icon{color:var(--wa)!important;transform:scale(1.1)}
+.contact-links a[href^="tel:"]:is(:hover,:focus-visible),.contact-action.phone:is(:hover,:focus-visible){color:var(--blue)!important}
+.contact-links a[href^="tel:"]:is(:hover,:focus-visible) svg.contact-icon,.contact-action.phone:is(:hover,:focus-visible) svg.contact-icon{color:var(--blue)!important;transform:scale(1.1)}
+.contact-band .button.whatsapp:is(:hover,:focus-visible){background:#16a34a!important;color:#fff!important;border-color:#4ade80!important;transform:translateY(-2px);box-shadow:0 10px 24px rgba(22,163,74,.32)!important}
+.contact-band .button.whatsapp:is(:hover,:focus-visible) svg{color:#fff}
+svg.contact-icon{transition:color .18s ease,transform .18s ease}
+
+/* Contact band aquatic depth */
+.contact-band{background:linear-gradient(135deg,#123250 0%,#0b4f7a 60%,#0a6c82 100%);box-shadow:0 12px 32px rgba(11,48,80,.18)}
+
+/* Elevated Footer & Policy links bar */
+.site-footer{margin-top:16px;padding-top:42px;border-top:2px solid var(--tint);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--tint) 38%,transparent) 100%)}
+.footer-policies{justify-content:center;gap:8px 10px;padding:18px 0 8px}
+.footer-policies a{padding:6px 14px;border-radius:999px;border:1px solid transparent;font-size:13.5px;font-weight:500;transition:color .18s,background .18s,border-color .18s}
+.footer-policies a:is(:hover,:focus-visible){color:var(--link);background:var(--tint);border-color:var(--line)}
+.copyright{justify-content:space-between;padding-top:18px}
+
+/* Refined Policy Pages */
+.policy-content{max-width:780px;display:flex;flex-direction:column;gap:16px}
+.policy-section{padding:24px 28px;border:1px solid var(--line);border-inline-start:3px solid var(--blue);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow-card)}
+.policy-section:last-child{border-bottom:1px solid var(--line)}
+.policy-section h2{font-size:clamp(19px,calc(18px + .35vw),22px);margin-bottom:10px;color:var(--ink)}
+
+@media(max-width:600px){
+ .hero{min-height:580px}
+ .hero::after{background:linear-gradient(180deg,rgba(7,26,46,.90),rgba(7,26,46,.78) 52%,rgba(7,26,46,.32) 78%,transparent 100%)}
+ .hero-eyebrow{font-size:12.5px;margin-bottom:14px}
+ .hero .actions{flex-direction:column;align-items:stretch}
+ .policy-section{padding:18px 20px}
+ .footer-policies{justify-content:flex-start}
+ .copyright{justify-content:flex-start}
 }

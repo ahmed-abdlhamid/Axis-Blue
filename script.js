@@ -84,7 +84,7 @@ const categories = window.AXIS_CATEGORIES || [];
 const params = new URLSearchParams(location.search);
 const categoryName = category => category ? category[english ? 2 : 1] : text('جميع المنتجات', 'All products');
 const productName = product => english ? product.nameEn : product.name;
-const formatPrice = value => `${Number(value).toLocaleString(english ? 'en-EG' : 'ar-EG', { maximumFractionDigits: 2 })} ${text('ج.م', 'EGP')}`;
+const formatPrice = value => `${Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${text('ج.م', 'EGP')}`;
 
 // ===== Shopping cart (localStorage) =====
 const CART_KEY = 'axis-cart';
