@@ -644,16 +644,34 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
 .footer-policies a:is(:hover,:focus-visible){color:var(--hover-accent);background:transparent;border-color:transparent}
 .copyright{justify-content:center;gap:14px;border-top:0;padding-top:0}
 
-/* Refined Policy Pages */
-.policy-content{max-width:780px;display:flex;flex-direction:column;gap:16px}
-.policy-section{padding:24px 28px;border:1px solid var(--line);border-inline-start:3px solid var(--blue);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow-card)}
-.policy-section:last-child{border-bottom:1px solid var(--line)}
-.policy-section h2{font-size:clamp(19px,calc(18px + .35vw),22px);margin-bottom:10px;color:var(--ink)}
-.policy-table-wrap{overflow-x:auto;margin-block:12px 14px}
+/* Editorial Accordion Policy Pages */
+.policy-content{max-width:860px;display:flex;flex-direction:column;gap:36px}
+.policy-accordion{border-top:1px solid var(--line)}
+.policy-item{border-bottom:1px solid var(--line)}
+.policy-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px;cursor:pointer;list-style:none;transition:color .18s ease}
+.policy-summary::-webkit-details-marker{display:none}
+.policy-summary::marker{content:"";display:none}
+.policy-summary h2{font-size:clamp(18px,calc(17px + .35vw),21px);font-weight:600;line-height:1.45;margin:0;color:var(--ink);transition:color .18s ease}
+.policy-summary:hover h2,.policy-summary:focus-visible h2{color:var(--hover-accent)}
+.policy-toggle-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;color:var(--muted);background:color-mix(in srgb,var(--tint) 70%,transparent);transition:transform .24s ease,color .18s ease,background-color .18s ease}
+.policy-chevron{width:18px;height:18px}
+.policy-item[open] .policy-toggle-icon{transform:rotate(180deg);color:var(--blue);background:var(--tint)}
+.policy-body{padding:0 4px 24px;color:var(--muted);line-height:1.9;max-width:74ch}
+.policy-body p,.policy-body li{color:var(--muted);line-height:1.9;margin-bottom:10px}
+.policy-body p:last-child,.policy-body ul:last-child{margin-bottom:0}
+.policy-body ul{margin:6px 0 12px;padding-inline-start:22px}
+.policy-table-wrap{overflow-x:auto;margin-block:14px 16px}
 .policy-table{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.policy-table th,.policy-table td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+.policy-table th,.policy-table td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line)}
 .policy-table th{background:var(--tint);color:var(--ink);font-weight:700}
 .policy-table tbody tr:last-child td{border-bottom:0}
+.policy-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:8px}
+.policy-support-card{display:flex;align-items:flex-start;gap:14px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.policy-support-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--blue)}
+.policy-support-icon svg{width:20px;height:20px}
+.policy-support-card h3{font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.policy-support-card p{font-size:14.5px;line-height:1.7;margin:0 0 10px;color:var(--muted)}
+.policy-support-card .text-link{font-size:14.5px}
 
 .nav-prefs{display:none}
 
@@ -679,7 +697,12 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
  .home-products .card-copy{padding:0!important}
  .home-products .card-copy h3{font-size:15px!important;line-height:1.4;margin:0!important}
  .home-products .card-copy p{display:none}
- .policy-section{padding:18px 20px}
+ .policy-content{gap:28px}
+ .policy-summary{padding:18px 2px;gap:12px}
+ .policy-summary h2{font-size:17px}
+ .policy-body{padding:0 2px 20px}
+ .policy-support-grid{grid-template-columns:1fr;gap:14px}
+ .policy-support-card{padding:18px}
  .footer-policies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:16px 0;justify-items:start}
  .footer-policies .mobile-footer-heading{grid-column:1/-1;margin-bottom:4px}
  .footer-policies a{display:flex;align-items:center;min-height:40px;padding:4px 0;font-size:14.5px}
