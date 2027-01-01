@@ -636,13 +636,27 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
 .back-to-top.is-visible{opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
 .back-to-top:is(:hover,:focus-visible){color:var(--hover-accent);border-color:var(--hover-accent);background:var(--hover-tint);transform:translate3d(0,-2px,0)}
 
-/* Elevated Footer & Policy links bar (equal vertical space between top and bottom lines) */
-.site-footer{margin-top:16px;padding-top:42px;border-top:2px solid var(--tint);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--tint) 38%,transparent) 100%)}
+/* Paymob Trust Badge on Product Detail */
+.paymob-trust-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;font-weight:600;color:#15803d;letter-spacing:.01em}
+.paymob-shield{width:20px;height:20px;flex:none;color:#16a34a}
+html[data-theme="dark"] .paymob-trust-badge{color:#4ade80}
+html[data-theme="dark"] .paymob-shield{color:#22c55e}
+
+/* Distinct Full-Width Brand Footer */
+.site-footer{display:block;width:100%;margin-top:36px;padding:34px 0 22px;border-top:0;background:linear-gradient(180deg,#1d4570 0%,#143254 100%);color:#f1f6fb}
+html[data-theme="dark"] .site-footer{background:linear-gradient(180deg,#10263f 0%,#0a192a 100%)}
+.footer-inner{display:grid;grid-template-columns:minmax(0,340px) max-content fit-content(440px);justify-content:space-between;column-gap:32px;row-gap:24px;align-items:start}
+.site-footer .footer-brand img,.site-footer .copyright-brand img{filter:brightness(0) invert(1)}
+.site-footer .footer-identity p,.site-footer .footer-address,.site-footer .copyright p{color:rgba(241,246,251,.82)}
+.site-footer .mobile-footer-heading{color:#fff}
+.site-footer nav{display:grid;grid-template-columns:1fr;justify-items:start;justify-self:center;gap:4px;border:0;padding:0}
+.site-footer nav a,.site-footer .footer-contact a,.site-footer .footer-policies a{color:rgba(241,246,251,.92);transition:color .18s ease}
+.site-footer nav a:is(:hover,:focus-visible),.site-footer .footer-contact a:is(:hover,:focus-visible),.site-footer .footer-policies a:is(:hover,:focus-visible){color:#9ad5ff}
 .footer-contact .social-link{font-weight:400}
-.footer-policies{justify-content:center;align-items:center;gap:8px 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.footer-policies a{padding:4px 8px;border-radius:0;border:0;background:transparent;font-size:13.5px;font-weight:500;transition:color .18s}
-.footer-policies a:is(:hover,:focus-visible){color:var(--hover-accent);background:transparent;border-color:transparent}
-.copyright{justify-content:center;gap:14px;border-top:0;padding-top:0}
+.site-footer .footer-address svg,.site-footer .contact-links svg,.site-footer .social-link svg{color:#9ad5ff}
+.footer-policies{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.footer-policies a{padding:4px 8px;border-radius:0;border:0;background:transparent;font-size:13.5px;font-weight:500}
+.copyright{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;border-top:0;padding-top:0}
 
 /* Editorial Accordion Policy Pages */
 .policy-content{max-width:860px;display:flex;flex-direction:column;gap:36px}
@@ -656,8 +670,8 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
 .policy-toggle-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;color:var(--muted);background:color-mix(in srgb,var(--tint) 70%,transparent);transition:transform .24s ease,color .18s ease,background-color .18s ease}
 .policy-chevron{width:18px;height:18px}
 .policy-item[open] .policy-toggle-icon{transform:rotate(180deg);color:var(--blue);background:var(--tint)}
-.policy-body{padding:0 4px 24px;color:var(--muted);line-height:1.9;max-width:74ch}
-.policy-body p,.policy-body li{color:var(--muted);line-height:1.9;margin-bottom:10px}
+.policy-body{padding:0 4px 24px;color:var(--muted);font-size:14.5px;font-weight:400;line-height:1.85;max-width:74ch}
+.policy-body p,.policy-body li{color:var(--muted);font-size:14.5px;font-weight:400;line-height:1.85;margin-bottom:10px}
 .policy-body p:last-child,.policy-body ul:last-child{margin-bottom:0}
 .policy-body ul{margin:6px 0 12px;padding-inline-start:22px}
 .policy-table-wrap{overflow-x:auto;margin-block:14px 16px}
@@ -703,9 +717,19 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
  .policy-body{padding:0 2px 20px}
  .policy-support-grid{grid-template-columns:1fr;gap:14px}
  .policy-support-card{padding:18px}
- .footer-policies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:16px 0;justify-items:start}
+ .site-footer{margin-top:28px;padding:24px 0 20px}
+ .footer-inner{grid-template-columns:1fr;gap:18px}
+ .site-footer nav{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:6px;width:100%;justify-self:stretch;border-block:1px solid rgba(255,255,255,.16);padding-block:8px}
+ .site-footer nav .mobile-footer-heading{display:none}
+ .site-footer nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 2px;font-size:13.5px;white-space:nowrap}
+ .footer-policies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;padding:10px 0;justify-items:start}
  .footer-policies .mobile-footer-heading{grid-column:1/-1;margin-bottom:4px}
- .footer-policies a{display:flex;align-items:center;min-height:40px;padding:4px 0;font-size:14.5px}
+ .footer-policies a{display:flex;align-items:center;min-height:38px;padding:4px 0;font-size:13.5px}
  .copyright{justify-content:center}
  .back-to-top{bottom:16px;inset-inline-end:16px;width:42px;height:42px}
+}
+
+@media(min-width:601px) and (max-width:980px){
+ .footer-inner{grid-template-columns:1fr 1fr;gap:24px}
+ .site-footer nav{justify-self:start}
 }
