@@ -326,15 +326,16 @@ if (document.querySelector('#catalog-results')) {
       const pageCount = Math.ceil(filtered.length / pageSize);
       currentPage = Math.min(currentPage, Math.max(1, pageCount));
       const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-      document.querySelector('#category-title').textContent = isMpt ? text('منتجات MPT (صناعة مصرية)', 'MPT Products (Made in Egypt)') : categoryName(category);
+      document.querySelector('#category-title').textContent = isMpt ? text('منتجات MPT من Splash Egypt', 'MPT Products by Splash Egypt') : categoryName(category);
       document.querySelector('#result-count').textContent = text(`${filtered.length} منتج`, `${filtered.length} products`);
       document.querySelector('#empty-results').hidden = filtered.length !== 0;
       grid.innerHTML = visible.map(p => {
         const cat = categories.find(c => c[0] === p.category);
         const hasPrice = Number(p.price) > 0;
         const priceHtml = hasPrice ? `<p class="product-price">${escapeHTML(formatPrice(p.price))}</p>` : '';
-        const actionHtml = hasPrice ? `<div class="product-card-actions"><button type="button" class="button primary add-to-cart-btn" data-product-id="${escapeHTML(p.id)}">${text('أضف للسلة', 'Add to cart')}</button></div>` : '';
-        return `<div class="product-card-wrap"><a class="product-card" href="${pageFile('product')}?product=${p.id}"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(productName(p))}" width="400" height="400" loading="lazy"></div><div class="card-copy"><bdi class="product-code">${escapeHTML(p.code)}</bdi><h3>${escapeHTML(productName(p))}</h3><p>${escapeHTML(cat[english ? 4 : 3])}</p>${priceHtml}</div></a>${actionHtml}</div>`;
+        const cartIconSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`;
+        const footerHtml = hasPrice ? `<div class="product-card-footer">${priceHtml}<button type="button" class="cart-icon-btn add-to-cart-btn" data-product-id="${escapeHTML(p.id)}" aria-label="${text('أضف إلى السلة', 'Add to cart')}" title="${text('أضف إلى السلة', 'Add to cart')}">${cartIconSvg}</button></div>` : '';
+        return `<div class="product-card-wrap"><a class="product-card" href="${pageFile('product')}?product=${p.id}"><div class="product-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(productName(p))}" width="400" height="400" loading="lazy"></div><div class="card-copy"><bdi class="product-code">${escapeHTML(p.code)}</bdi><h3>${escapeHTML(productName(p))}</h3><p>${escapeHTML(cat[english ? 4 : 3])}</p></div></a>${footerHtml}</div>`;
       }).join('');
       const pageNumbers = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, pageCount])].filter(n => n > 0 && n <= pageCount).sort((a,b) => a-b);
       pagination.innerHTML = pageCount > 1 ? pageNumbers.map((n,index) => {
