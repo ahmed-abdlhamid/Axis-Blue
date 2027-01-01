@@ -50,6 +50,7 @@ themeSwitches.forEach(btn => btn.addEventListener('click', () => {
 document.querySelectorAll('.language-toggle').forEach(btn => btn.addEventListener('click', event => {
   const target = event.currentTarget.dataset.alternate;
   savePreference('axis-language', english ? 'ar' : 'en');
+  try { sessionStorage.setItem('axis-scroll-y', String(Math.round(window.scrollY || 0))); } catch {}
   const alternate = new URL(target + location.search + location.hash, location.href);
   if (location.protocol === 'file:') alternate.searchParams.set('theme', root.dataset.theme);
   location.href = alternate.href;
@@ -123,7 +124,12 @@ function addToCart(product, qty = 1) {
     });
   }
   writeCart(items);
-  openCartDrawer();
+  const toggle = document.querySelector('#cart-toggle');
+  if (toggle) {
+    toggle.classList.remove('cart-bump');
+    void toggle.offsetWidth;
+    toggle.classList.add('cart-bump');
+  }
 }
 
 const cartToggle = document.querySelector('#cart-toggle');
@@ -475,3 +481,53 @@ backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
 toggleBackToTop();
+
+t// Restore scroll position after switching language
+try {
+  const savedY = sessionStorage.getItem('axis-scroll-y');
+  if (savedY !== null) {
+    sessionStorage.removeItem('axis-scroll-y');
+    const y = Number.parseInt(savedY, 10);
+    if (Number.isFinite(y) && y > 0) {
+      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
+      setTimeout(() => window.scrollTo({ top: y, behavior: 'auto' }), 120);
+    }
+  }
+} catch {}
+
+// Homepage header nav scroll-spy underline
+if (document.querySelector('#home')) {
+  const navLinks = [...document.querySelectorAll('#navigation > a[href]')];
+  const findNav = name => navLinks.find(a => (a.getAttribute('href') || '').endsWith(name));
+  const sectionMap = [
+    ['#home', findNav('index.html')],
+    ['#services', findNav('services.html')],
+    ['#products', findNav('products.html')],
+    ['#about', findNav('about.html')],
+    ['.contact-band', findNav('contact.html')],
+  ].map(([sel, link]) => [document.querySelector(sel), link]).filter(([el, link]) => el && link);
+  if (sectionMap.length) {
+    const setActiveNav = activeLink => {
+      navLinks.forEach(a => a.removeAttribute('aria-current'));
+      if (activeLink) activeLink.setAttribute('aria-current', 'page');
+    };
+    let spyTicking = false;
+    const updateSpy = () => {
+      const marker = window.scrollY + 180;
+      let active = sectionMap[0][1];
+      for (const [el, link] of sectionMap) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) active = link;
+      }
+      setActiveNav(active);
+      spyTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!spyTicking) {
+        spyTicking = true;
+        requestAnimationFrame(updateSpy);
+      }
+    }, { passive: true });
+    updateSpy();
+  }
+}

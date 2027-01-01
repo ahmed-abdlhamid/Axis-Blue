@@ -641,7 +641,7 @@ html[data-theme="dark"] .mpt-card .product-price{color:#5cc3ff}
 .contact-target{display:inline-block;color:var(--ink);transition:color .18s}
 .contact-target.phone-link:is(:hover,:focus-visible){color:var(--blue)!important}
 .contact-target.whatsapp-link:is(:hover,:focus-visible){color:var(--wa)!important}
-.contact-band .button.whatsapp:is(:hover,:focus-visible){background:#fff!important;color:#15803d!important;border-color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)!important}
+.contact-band .button.whatsapp:is(:hover,:focus-visible){background:#fff!important;color:#15803d!important;border-color:#fff!important;transform:none!important;box-shadow:none!important}
 .contact-band .button.whatsapp:is(:hover,:focus-visible) svg{color:#15803d!important}
 svg.contact-icon{transition:color .18s ease,transform .18s ease}
 
