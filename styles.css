@@ -3,28 +3,28 @@
   font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url(assets/fonts/ReadexPro-400.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
+  font-display: block;
   src: url(assets/fonts/ReadexPro-500.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
   src: url(assets/fonts/ReadexPro-600.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Readex Pro';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
   src: url(assets/fonts/ReadexPro-700.woff2) format('woff2');
 }
 
@@ -567,19 +567,21 @@ h1,h2,h3{letter-spacing:-0.015em}
 html[lang="ar"] :is(h1,h2,h3){letter-spacing:0}
 .phone-number,.product-code,.product-price,.detail-price,.cart-badge,.cart-total strong,.status-card dd{font-variant-numeric:tabular-nums lining-nums}
 
-/* Sticky subtle-glass header + unified edge alignment + pill hover matching footer policies */
+/* Sticky subtle-glass header + unified edge alignment + color-only nav hover matching footer */
 .site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .header-inner{width:min(1200px,calc(100% - 64px))}
-.header-inner nav>a{font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:color .18s,background .18s,border-color .18s}
+.header-inner nav>a{font-weight:600;padding:8px 14px;border-radius:0;border:0;background:transparent;transition:color .18s}
 .header-inner nav>a::after{inset-inline:14px;bottom:4px}
-.header-inner nav>a:not([aria-current]):is(:hover,:focus-visible){color:var(--link);background:var(--tint);border-color:var(--line)}
+.header-inner nav>a:not([aria-current]):is(:hover,:focus-visible){color:var(--hover-accent);background:transparent;border-color:transparent}
 .header-inner nav>a:not([aria-current]):is(:hover,:focus-visible)::after{transform:scaleX(0)}
 .header-inner nav>a[aria-current]{background:transparent;border-color:transparent;color:var(--ink)}
 .header-inner nav>a[aria-current]::after{transform:scaleX(1);background:var(--blue)}
 
-/* Unified homepage section headings weight & color */
-#services h2,#products h2,.home-about h2{font-weight:700;color:var(--ink)}
-.home-about .intro-label{color:var(--ink);font-weight:700}
+/* Unified homepage section headings size, weight & color */
+#services h2,#products h2,.home-about .intro-label{font-size:clamp(27px,calc(23px + 1vw),36px);line-height:1.4;font-weight:700;color:var(--ink)}
+html[lang="en"] .home-about .intro-label{line-height:1.25}
+.home-about .intro-label{margin-bottom:14px}
+.home-about h2{font-size:clamp(22px,calc(19px + .6vw),28px);font-weight:600;color:var(--ink)}
 
 /* Elevated Hero Hook */
 .hero{min-height:600px;background:#092036}
@@ -605,10 +607,14 @@ html[lang="en"] .hero::after{background:linear-gradient(90deg,rgba(7,26,46,.88) 
 .header-contact .icon-button.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important;border-color:var(--wa)!important;background:var(--wa-tint)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(21,128,61,.16)!important}
 .header-contact .icon-button:not(.whatsapp):is(:hover,:focus-visible){color:var(--blue)!important;border-color:var(--blue)!important;background:var(--hover)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,122,214,.16)!important}
 .preference-button:is(:hover,:focus-visible),.menu-toggle:is(:hover,:focus-visible){transform:translateY(-1px)}
-.contact-links a.whatsapp:is(:hover,:focus-visible),.contact-action.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important}
-.contact-links a.whatsapp:is(:hover,:focus-visible) svg.contact-icon,.contact-action.whatsapp:is(:hover,:focus-visible) svg.contact-icon{color:var(--wa)!important;transform:scale(1.1)}
-.contact-links a[href^="tel:"]:is(:hover,:focus-visible),.contact-action.phone:is(:hover,:focus-visible){color:var(--blue)!important}
-.contact-links a[href^="tel:"]:is(:hover,:focus-visible) svg.contact-icon,.contact-action.phone:is(:hover,:focus-visible) svg.contact-icon{color:var(--blue)!important;transform:scale(1.1)}
+.contact-links a.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important}
+.contact-links a.whatsapp:is(:hover,:focus-visible) svg.contact-icon{color:var(--wa)!important;transform:scale(1.1)}
+.contact-links a[href^="tel:"]:is(:hover,:focus-visible){color:var(--blue)!important}
+.contact-links a[href^="tel:"]:is(:hover,:focus-visible) svg.contact-icon{color:var(--blue)!important;transform:scale(1.1)}
+.contact-action:is(:hover,:focus-visible),.contact-action:is(:hover,:focus-visible) svg.contact-icon{color:inherit!important;transform:none!important}
+.contact-target{display:inline-block;color:var(--ink);transition:color .18s}
+.contact-target.phone-link:is(:hover,:focus-visible){color:var(--blue)!important}
+.contact-target.whatsapp-link:is(:hover,:focus-visible){color:var(--wa)!important}
 .contact-band .button.whatsapp:is(:hover,:focus-visible){background:#fff!important;color:#15803d!important;border-color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)!important}
 .contact-band .button.whatsapp:is(:hover,:focus-visible) svg{color:#15803d!important}
 svg.contact-icon{transition:color .18s ease,transform .18s ease}
@@ -616,13 +622,13 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
 /* Contact band aquatic depth */
 .contact-band{background:linear-gradient(135deg,#123250 0%,#0b4f7a 60%,#0a6c82 100%);box-shadow:0 12px 32px rgba(11,48,80,.18)}
 
-/* Elevated Footer & Policy links bar */
+/* Elevated Footer & Policy links bar (equal vertical space between top and bottom lines) */
 .site-footer{margin-top:16px;padding-top:42px;border-top:2px solid var(--tint);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--tint) 38%,transparent) 100%)}
 .footer-contact .social-link{font-weight:400}
-.footer-policies{justify-content:center;align-items:center;gap:8px 10px;padding:14px 0}
-.footer-policies a{padding:6px 14px;border-radius:999px;border:1px solid transparent;font-size:13.5px;font-weight:500;transition:color .18s,background .18s,border-color .18s}
-.footer-policies a:is(:hover,:focus-visible){color:var(--link);background:var(--tint);border-color:var(--line)}
-.copyright{justify-content:center;gap:14px;padding-top:16px}
+.footer-policies{justify-content:center;align-items:center;gap:8px 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.footer-policies a{padding:4px 8px;border-radius:0;border:0;background:transparent;font-size:13.5px;font-weight:500;transition:color .18s}
+.footer-policies a:is(:hover,:focus-visible){color:var(--hover-accent);background:transparent;border-color:transparent}
+.copyright{justify-content:center;gap:14px;border-top:0;padding-top:0}
 
 /* Refined Policy Pages */
 .policy-content{max-width:780px;display:flex;flex-direction:column;gap:16px}
