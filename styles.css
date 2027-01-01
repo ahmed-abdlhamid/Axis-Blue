@@ -581,9 +581,9 @@ html[lang="ar"] :is(h1,h2,h3){letter-spacing:0}
 #services h2,#products h2,.home-about .intro-label{font-size:clamp(27px,calc(23px + 1vw),36px);line-height:1.4;font-weight:700;color:var(--ink)}
 html[lang="en"] .home-about .intro-label{line-height:1.25}
 .home-about{align-items:start}
-.home-about .intro-label{margin-block:0 20px;line-height:1.2}
-.home-about h2{font-size:clamp(22px,calc(19px + .6vw),28px);font-weight:600;color:var(--ink);margin-block:0 12px}
-.home-about p:not(.intro-label){margin-block:0 16px}
+.home-about .intro-label{margin-block:0 32px;line-height:1.2}
+.home-about h2{font-size:clamp(22px,calc(19px + .6vw),28px);font-weight:600;color:var(--ink);margin-block:0 16px;line-height:1.45}
+.home-about p:not(.intro-label){font-size:var(--body-size);line-height:1.9;margin-block:0 22px}
 
 /* Elevated Hero Hook */
 .hero{min-height:600px;background:#092036}
