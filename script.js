@@ -30,26 +30,30 @@ document.addEventListener('click', event => {
 });
 matchMedia('(min-width: 1001px)').addEventListener('change', closeMenu);
 
-const themeSwitch = document.querySelector('.theme-toggle');
+const themeSwitches = document.querySelectorAll('.theme-toggle');
 function reflectTheme() {
-  const label = root.dataset.theme === 'dark' ? themeSwitch.dataset.lightLabel : themeSwitch.dataset.darkLabel;
-  themeSwitch.setAttribute('aria-label', label);
-  themeSwitch.title = label;
+  const first = themeSwitches[0];
+  if (!first) return;
+  const label = root.dataset.theme === 'dark' ? first.dataset.lightLabel : first.dataset.darkLabel;
+  themeSwitches.forEach(btn => {
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  });
   document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#101d2d' : '#2F5278';
 }
 reflectTheme();
-themeSwitch.addEventListener('click', () => {
+themeSwitches.forEach(btn => btn.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   savePreference('axis-theme', root.dataset.theme);
   reflectTheme();
-});
-document.querySelector('.language-toggle').addEventListener('click', event => {
+}));
+document.querySelectorAll('.language-toggle').forEach(btn => btn.addEventListener('click', event => {
   const target = event.currentTarget.dataset.alternate;
   savePreference('axis-language', english ? 'ar' : 'en');
   const alternate = new URL(target + location.search + location.hash, location.href);
   if (location.protocol === 'file:') alternate.searchParams.set('theme', root.dataset.theme);
   location.href = alternate.href;
-});
+}));
 // file:// storage can differ between documents; carry the theme through local page links.
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
