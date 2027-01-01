@@ -603,9 +603,9 @@ html[lang="en"] .hero::after{background:linear-gradient(90deg,rgba(7,26,46,.88) 
 .service-symbol{border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);transition:transform .22s ease,background .22s ease}
 .service-grid article:hover .service-symbol{transform:scale(1.06);background:color-mix(in srgb,var(--blue) 14%,var(--panel))}
 
-/* Branded hover effects: WhatsApp (emerald), Phone (aquatic blue), utility buttons (teal lift) */
-.header-contact .icon-button.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important;border-color:var(--wa)!important;background:var(--wa-tint)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(21,128,61,.16)!important}
-.header-contact .icon-button:not(.whatsapp):is(:hover,:focus-visible){color:var(--blue)!important;border-color:var(--blue)!important;background:var(--hover)!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,122,214,.16)!important}
+/* Branded hover effects: WhatsApp (emerald), Phone (aquatic blue), utility buttons (teal lift) — no glow */
+.header-contact .icon-button.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important;border-color:var(--wa)!important;background:var(--wa-tint)!important;transform:translateY(-1px);box-shadow:none!important}
+.header-contact .icon-button:not(.whatsapp):is(:hover,:focus-visible){color:var(--blue)!important;border-color:var(--blue)!important;background:var(--hover)!important;transform:translateY(-1px);box-shadow:none!important}
 .preference-button:is(:hover,:focus-visible),.menu-toggle:is(:hover,:focus-visible){transform:translateY(-1px)}
 .contact-links a.whatsapp:is(:hover,:focus-visible){color:var(--wa)!important}
 .contact-links a.whatsapp:is(:hover,:focus-visible) svg.contact-icon{color:var(--wa)!important;transform:scale(1.1)}
@@ -619,8 +619,20 @@ html[lang="en"] .hero::after{background:linear-gradient(90deg,rgba(7,26,46,.88) 
 .contact-band .button.whatsapp:is(:hover,:focus-visible) svg{color:#15803d!important}
 svg.contact-icon{transition:color .18s ease,transform .18s ease}
 
-/* Contact band aquatic depth */
-.contact-band{background:linear-gradient(135deg,#123250 0%,#0b4f7a 60%,#0a6c82 100%);box-shadow:0 12px 32px rgba(11,48,80,.18)}
+/* Contact band aquatic depth + subtle water shimmer */
+.contact-band{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#123250 0%,#0b4f7a 60%,#0a6c82 100%);box-shadow:0 12px 32px rgba(11,48,80,.18)}
+.contact-band::before{content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 30% 40%,rgba(143,218,255,.22) 0%,transparent 52%),radial-gradient(ellipse at 72% 65%,rgba(56,189,248,.16) 0%,transparent 48%);transform:translate3d(-4%,0,0);animation:band-shimmer 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes band-shimmer{from{transform:translate3d(-5%,-2%,0) scale(1)}to{transform:translate3d(5%,2%,0) scale(1.06)}}
+
+/* Scroll reveal (smooth, GPU-only) */
+.reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity .52s ease,transform .52s cubic-bezier(.22,1,.36,1)}
+.reveal.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+
+/* Back-to-top floating button */
+.back-to-top{position:fixed;bottom:22px;inset-inline-end:22px;z-index:35;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 6px 20px rgba(9,32,54,.14);opacity:0;transform:translate3d(0,10px,0);pointer-events:none;transition:opacity .22s ease,transform .22s ease,color .18s,border-color .18s,background .18s}
+.back-to-top svg{width:20px;height:20px}
+.back-to-top.is-visible{opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
+.back-to-top:is(:hover,:focus-visible){color:var(--hover-accent);border-color:var(--hover-accent);background:var(--hover-tint);transform:translate3d(0,-2px,0)}
 
 /* Elevated Footer & Policy links bar (equal vertical space between top and bottom lines) */
 .site-footer{margin-top:16px;padding-top:42px;border-top:2px solid var(--tint);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--tint) 38%,transparent) 100%)}
@@ -636,6 +648,11 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
 .policy-section:last-child{border-bottom:1px solid var(--line)}
 .policy-section h2{font-size:clamp(19px,calc(18px + .35vw),22px);margin-bottom:10px;color:var(--ink)}
 
+@media(prefers-reduced-motion:reduce){
+ .contact-band::before{animation:none;display:none}
+ .reveal{opacity:1;transform:none;transition:none}
+}
+
 @media(max-width:600px){
  .header-inner{width:calc(100% - 32px)}
  .hero{min-height:580px}
@@ -645,4 +662,5 @@ svg.contact-icon{transition:color .18s ease,transform .18s ease}
  .policy-section{padding:18px 20px}
  .footer-policies{justify-content:flex-start}
  .copyright{justify-content:center}
+ .back-to-top{bottom:16px;inset-inline-end:16px;width:42px;height:42px}
 }

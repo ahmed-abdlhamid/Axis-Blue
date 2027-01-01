@@ -423,3 +423,47 @@ if (statusCard) {
     rows.length ? `<dl>${rows.map(([label, val]) => `<div><dt>${escapeHTML(label)}</dt><dd><bdi>${escapeHTML(val)}</bdi></dd></div>`).join('')}</dl>` : ''
   }<div class="status-actions"><a class="button primary" href="${pageFile('products')}">${text('العودة للمنتجات', 'Back to products')}</a><a class="button outline" href="${pageFile('contact')}">${text('تواصل معنا', 'Contact us')}</a></div>`;
 }
+
+// ===== Subtle scroll reveal & back-to-top (GPU-only, respects reduced motion) =====
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll('.service-grid article, .home-products .category-card, .about-layout, .service-detail, .policy-section, .contact-band');
+  const observer = new IntersectionObserver((entries, obs) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+  revealTargets.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.92) {
+      el.classList.add('reveal');
+      observer.observe(el);
+    }
+  });
+}
+
+const backToTop = document.createElement('button');
+backToTop.type = 'button';
+backToTop.className = 'back-to-top';
+backToTop.setAttribute('aria-label', text('العودة إلى الأعلى', 'Back to top'));
+backToTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
+document.body.appendChild(backToTop);
+
+let scrollTicking = false;
+const toggleBackToTop = () => {
+  backToTop.classList.toggle('is-visible', window.scrollY > 420);
+  scrollTicking = false;
+};
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(toggleBackToTop);
+  }
+}, { passive: true });
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+toggleBackToTop();
