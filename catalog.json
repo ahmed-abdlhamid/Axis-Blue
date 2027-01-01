@@ -3586,594 +3586,6 @@
     "englishSpecsVerified": true
   },
   {
-    "key": "cipu-dual-speed-pump",
-    "name": "طلمبة متغيرة السرعان من سبلاش",
-    "code": "72533",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/whatsapp-image-2024-11-30-at-103227-5ca361c1-1-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/cipu-dual-speed-pump",
-    "category": "pumps",
-    "nameEn": "CIPU DUAL Speed pump",
-    "id": "14fb13312e0f",
-    "image": "assets/products/4bd5edbbad392004.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "Dual",
-        "valueEn": "Dual"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "1.5 حصان",
-        "valueEn": "1.5HP"
-      },
-      {
-        "label": "التدفق",
-        "labelEn": "Flow",
-        "value": "24.5 m³/h",
-        "valueEn": "24.5 m³/h"
-      },
-      {
-        "label": "Brand",
-        "labelEn": "Brand",
-        "value": "سبلاش",
-        "valueEn": "CIPU"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-3-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش ماكس 2850 دورة/الدقيقة بلاستيك حرارى 3 حصان",
-    "code": "72579",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/72579-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-3-hp",
-    "category": "pumps",
-    "nameEn": "splash Max Self-priming pump 2850 rpm high reinforcedd plastic 3 hp",
-    "id": "ab602c7f7269",
-    "image": "assets/products/37f2b8452a50e8ba.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "ماكس",
-        "valueEn": "Max"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "64*25*32 سم",
-        "valueEn": "64*25*32 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "10 كجم",
-        "valueEn": "10 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "3 حصان",
-        "valueEn": "3 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-super-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-2-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش سوبر 2850 دورة/الدقيقة بلاستيك حرارى 2 حصان",
-    "code": "72574",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/72574-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-super-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-2-hp",
-    "category": "pumps",
-    "nameEn": "splash Super Self-priming pump 2850 rpm high reinforcedd plastic 2 hp",
-    "id": "262321786011",
-    "image": "assets/products/3a890f8957849b72.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "سوبر",
-        "valueEn": "Super"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "65*35*26 سم",
-        "valueEn": "65*35*26 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "8 كجم",
-        "valueEn": "8 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "2 حصان",
-        "valueEn": "2 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-commercial-pro-selfpriming-pump-2850-rpm-thermoplastic-5-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش برو تجارية 2850 دورة/الدقيقة بلاستيك حرارى 5 حصان",
-    "code": "72583",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/72583-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-commercial-pro-selfpriming-pump-2850-rpm-thermoplastic-5-hp",
-    "category": "pumps",
-    "nameEn": "splash Commercial Pro Self-priming pump 2850 rpm Thermoplastic 5 HP",
-    "id": "f1ddc5185789",
-    "image": "assets/products/46f93fd8e86eff40.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "برو تجارية",
-        "valueEn": "Commercial Pro"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "تجارية و خاصة",
-        "valueEn": "Residential and Commercial"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "69*30*28 سم",
-        "valueEn": "69*30*28 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "25 كجم",
-        "valueEn": "25 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "5 حصان",
-        "valueEn": "5 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-super-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-3-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش سوبر 2850 دورة/الدقيقة بلاستيك حرارى 3 حصان",
-    "code": "72575",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/72575-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-super-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-3-hp",
-    "category": "pumps",
-    "nameEn": "splash Super Self-priming pump 2850 rpm high reinforcedd plastic 3 hp",
-    "id": "9fa7b8f1127d",
-    "image": "assets/products/c3f13c1e602732a1.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "سوبر",
-        "valueEn": "Super"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "65*35*26 سم",
-        "valueEn": "65*35*26 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "10 كجم",
-        "valueEn": "10 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "3 حصان",
-        "valueEn": "3 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-cipu-clasic-ig-selfpriming-pumpvariable-speedthermoplastic-34-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش كلاسيك آي جي 2850 دورة/الدقيقة بلاستيك حرارى 3/4 حصان",
-    "code": "72742",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/72742-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-cipu-clasic-ig-selfpriming-pumpvariable-speedthermoplastic-34-hp",
-    "category": "pumps",
-    "nameEn": "splash CIPU Clasic Ig Self-priming pumpvariable speed Thermoplastic 3/4 hp",
-    "id": "5a095ff45580",
-    "image": "assets/products/a06d3a27f2786f4e.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "سي اي بي يو كلاسيك آي جي",
-        "valueEn": "CIPU Clasic Ig"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "63*33*26 سم",
-        "valueEn": "63*33*26 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "13 كجم",
-        "valueEn": "13 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "3/4 حصان",
-        "valueEn": "3/4 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-max-selfpriming-pump-2850-rpm-thermoplastic-1-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش ماكس 2850 دورة/الدقيقة بلاستيك حرارى 1 حصان",
-    "code": "72562",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/72562-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-max-selfpriming-pump-2850-rpm-thermoplastic-1-hp",
-    "category": "pumps",
-    "nameEn": "splash Max Self-priming pump 2850 rpm Thermoplastic 1 hp",
-    "id": "eeaf402b8339",
-    "image": "assets/products/97035ef3d3458d08.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "ماكس",
-        "valueEn": "Max"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "64*25*32 سم",
-        "valueEn": "64*25*32 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "8 كجم",
-        "valueEn": "8 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "1 حصان",
-        "valueEn": "1 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-15-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش ماكس 2850 دورة/الدقيقة بلاستيك حرارى 1.5 حصان",
-    "code": "72580",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/72580-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-15-hp",
-    "category": "pumps",
-    "nameEn": "splash Max Self-priming pump 2850 rpm high reinforcedd plastic 1.5 hp",
-    "id": "127e3266813e",
-    "image": "assets/products/f5799c4ed0b667d1.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "ماكس",
-        "valueEn": "Max"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "64*25*32 سم",
-        "valueEn": "64*25*32 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "8 كجم",
-        "valueEn": "8 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "1.5 حصان",
-        "valueEn": "1.5 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-2-hp",
-    "name": "طلمبة تحضير ذاتي سبلاش ماكس 2850 دورة/الدقيقة بلاستيك حرارى 2 حصان",
-    "code": "72578",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/72578-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-max-selfpriming-pump-2850-rpm-high-reinforcedd-plastic-2-hp",
-    "category": "pumps",
-    "nameEn": "splash Max Self-priming pump 2850 rpm high reinforcedd plastic 2 hp",
-    "id": "71f9614129f8",
-    "image": "assets/products/a0306660618bc361.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "تحضير ذاتي",
-        "valueEn": "Self-priming"
-      },
-      {
-        "label": "الموديل",
-        "labelEn": "Model",
-        "value": "ماكس",
-        "valueEn": "Max"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك حرارى",
-        "valueEn": "Thermoplastic"
-      },
-      {
-        "label": "نوع حمام السباحة",
-        "labelEn": "Pool Type",
-        "value": "خاصة",
-        "valueEn": "Residential"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "64*25*32 سم",
-        "valueEn": "64*25*32 CM"
-      },
-      {
-        "label": "سرعة دوران",
-        "labelEn": "Rotational Speed",
-        "value": "2850 دورة/الدقيقة",
-        "valueEn": "2850 rpm"
-      },
-      {
-        "label": "بري فلتر",
-        "labelEn": "Pre- Filter",
-        "value": "مع بري فلتر",
-        "valueEn": "With Pre- Filter"
-      },
-      {
-        "label": "الوزن",
-        "labelEn": "Weight",
-        "value": "10 كجم",
-        "valueEn": "10 KG"
-      },
-      {
-        "label": "السعة",
-        "labelEn": "Capacity",
-        "value": "2 حصان",
-        "valueEn": "2 HP"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
     "key": "gemas-variable-frequency-drive-max-11kw-monophase",
     "name": "جيماش محرك تردد لتغيير سرعة الطلمبة بأقصى سعة 1.1 كيلو واط -220 فولت",
     "code": "0111INV1100",
@@ -5091,7 +4503,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 6580
   },
   {
     "key": "cipu-splash-topmount-sand-filter-19",
@@ -5159,7 +4572,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 8221
   },
   {
     "key": "cipu-splash-topmount-sand-filter-24",
@@ -5227,7 +4641,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 10000
   },
   {
     "key": "cipu-splash-topmount-sand-filter-31",
@@ -5295,7 +4710,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 21250
   },
   {
     "key": "cipu-splash-topmount-sand-filter-36",
@@ -5363,7 +4779,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 28750
   },
   {
     "key": "gemas-turbidron-bl-bobbin-wound-top-mounted-sand-filter-400-mm",
@@ -6192,7 +5609,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 7647
   },
   {
     "key": "cipu-splash-sidemount-sand-filter-19",
@@ -6260,7 +5678,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 9490
   },
   {
     "key": "cipu-splash-sidemount-sand-filter-24",
@@ -6328,7 +5747,8 @@
         "valueEn": "Sand"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 12090
   },
   {
     "key": "gemas-7",
@@ -6628,7 +6048,8 @@
         "valueEn": "Cartridge"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 6050
   },
   {
     "key": "cipu-splash-cartridge-filter-35-ft",
@@ -6690,7 +6111,8 @@
         "valueEn": "Cartridge"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 7145
   },
   {
     "key": "cipu-splash-cartridge-filter-50-ft",
@@ -6752,12 +6174,13 @@
         "valueEn": "Cartridge"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 8275
   },
   {
     "key": "cipu-splash-cartridge-filter-70-ft",
     "name": "سبلاش سي اي بي يو فلتر ورقى 70 قدم مربع",
-    "code": "63113",
+    "code": "73113",
     "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/73113-1-400x400.jpg",
     "source": "https://splash-egypt.com/ar/products/cipu-splash-cartridge-filter-70-ft",
     "category": "filters",
@@ -7034,7 +6457,8 @@
         "valueEn": "Polyester"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 45000
   },
   {
     "key": "gemas-deckon-hangover-filtration-unit",
@@ -7470,33 +6894,8 @@
         "valueEn": "IP68"
       }
     ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "mpt-slim-led-underwater-rgb-light-24w",
-    "name": "كشاف سليم ليد إضاءة RGB تحت الماء 24 وات",
-    "code": "",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/whatsapp-image-2026-01-19-at-31614-pm-5-400x400.jpeg",
-    "source": "https://splash-egypt.com/ar/products/mpt-slim-led-underwater-rgb-light-24w",
-    "category": "lighting-equipment",
-    "nameEn": "Slim LED Underwater RGB Light 24W",
-    "id": "cf87216ec540",
-    "image": "assets/products/711f14c292973403.jpeg",
-    "specs": [
-      {
-        "label": "وات",
-        "labelEn": "Watt",
-        "value": "24 وات",
-        "valueEn": "24 W"
-      },
-      {
-        "label": "مقياس مقاومة الماء",
-        "labelEn": "Waterproof Standard",
-        "value": "IP68",
-        "valueEn": "IP68"
-      }
-    ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1950
   },
   {
     "key": "hf-slim-led-underwater-daylight-light-24w",
@@ -7522,7 +6921,8 @@
         "valueEn": "IP68"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1295
   },
   {
     "key": "mpt-slim-led-underwater-white-light-24w",
@@ -7554,7 +6954,8 @@
         "valueEn": "Pool"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1296
   },
   {
     "key": "gemas-ecoslim-led-underwater-white-light-24w",
@@ -12876,7 +12277,9 @@
         "valueEn": "10 M"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 910,
+    "brand": "MPT"
   },
   {
     "key": "splash-two-layers-vacuum-hose-15-m",
@@ -12908,7 +12311,9 @@
         "valueEn": "15 M"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1295,
+    "brand": "MPT"
   },
   {
     "key": "splash-two-layers-vacuum-hose-30-m",
@@ -12940,7 +12345,9 @@
         "valueEn": "30 M"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 2695,
+    "brand": "MPT"
   },
   {
     "key": "gemas-9",
@@ -13010,7 +12417,8 @@
         "valueEn": "All Pool Types"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 28000
   },
   {
     "key": "mpt-aluminum-vacuum-head-35-cm",
@@ -13048,7 +12456,9 @@
         "valueEn": "35 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 900,
+    "brand": "MPT"
   },
   {
     "key": "mpt-aluminum-vacuum-head-45-cm",
@@ -13086,7 +12496,9 @@
         "valueEn": "45 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1150,
+    "brand": "MPT"
   },
   {
     "key": "gemas-aluminum-vacuum-80-cm",
@@ -13124,7 +12536,8 @@
         "valueEn": "80 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 25000
   },
   {
     "key": "gemas-aluminum-vacuum-45-cm",
@@ -13276,7 +12689,9 @@
         "valueEn": "2.44 KG"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 980,
+    "brand": "MPT"
   },
   {
     "key": "gemas-abs-vacuum-head-35cm",
@@ -13352,7 +12767,8 @@
         "valueEn": "35 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 725
   },
   {
     "key": "splash-plastic-vacuum-head-8-wheels-2",
@@ -13390,7 +12806,8 @@
         "valueEn": "35 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 650
   },
   {
     "key": "splash-plastic-vacuum-head-8-wheels",
@@ -13428,7 +12845,8 @@
         "valueEn": "35 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 850
   },
   {
     "key": "splash-plastic-vacuum-head-35cm",
@@ -13466,7 +12884,8 @@
         "valueEn": "35 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 900
   },
   {
     "key": "splash-plastic-vacuum-head-48cm",
@@ -13504,7 +12923,8 @@
         "valueEn": "48 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1600
   },
   {
     "key": "splash-plastic-liner-vacuum-head-with-air-relief-valve",
@@ -13536,7 +12956,8 @@
         "valueEn": "Liner pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 525
   },
   {
     "key": "splash-plastic-vacuum",
@@ -13568,7 +12989,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 500
   },
   {
     "key": "splash-plastic-liner-triangular-vacuum",
@@ -13600,7 +13022,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 475
   },
   {
     "key": "splash-plastic-deep-leaf-rake",
@@ -13632,7 +13055,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 380
   },
   {
     "key": "splash-plastic-deep-leaf-rake-4",
@@ -13664,7 +13088,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 425
   },
   {
     "key": "splash-aluminum-deep-leaf-rake-2",
@@ -13696,7 +13121,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 700
   },
   {
     "key": "splash-plastic-deep-leaf-rake-2",
@@ -13728,7 +13154,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 380
   },
   {
     "key": "splash-aluminum-deep-leaf-rake",
@@ -13760,7 +13187,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 325
   },
   {
     "key": "splash-plastic-leaf-rake",
@@ -13792,7 +13220,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "splash-aluminum-leaf-rake",
@@ -13824,7 +13253,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 325
   },
   {
     "key": "splash-plastic-handle-plastic-bristles-brush-45-cm",
@@ -13862,7 +13292,8 @@
         "valueEn": "45 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "splash-aluminum-handle-polypropylene-bristles-brush-45-cm",
@@ -13900,7 +13331,8 @@
         "valueEn": "45 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 525
   },
   {
     "key": "splash-aluminum-handle-stainless-steel-bristles-brush-25-cm",
@@ -13938,7 +13370,8 @@
         "valueEn": "25 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 600
   },
   {
     "key": "splash-aluminum-handle-nylon-bristles-brush-45-cm",
@@ -13976,7 +13409,8 @@
         "valueEn": "45 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 600
   },
   {
     "key": "splash-aluminum-handle-stainless-steel-bristles-brush-45-cm",
@@ -14014,7 +13448,8 @@
         "valueEn": "45 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 820
   },
   {
     "key": "splash-aluminum-handle-nylon-bristles-brush-91-cm",
@@ -14052,7 +13487,8 @@
         "valueEn": "91 CM"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 800
   },
   {
     "key": "splash-corner-brush",
@@ -14084,7 +13520,8 @@
         "valueEn": "Liner and Concrete pools"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "gemas-8",
@@ -14236,7 +13673,8 @@
         "valueEn": "12 m"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1900
   },
   {
     "key": "gemas-aluminum-telescopic-handle-12-m-2276",
@@ -14268,7 +13706,8 @@
         "valueEn": "9 m"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1500
   },
   {
     "key": "gemas-aluminum-telescopic-handle-9-m-2279",
@@ -14300,7 +13739,8 @@
         "valueEn": "7 M"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1300
   },
   {
     "key": "gemas-aluminum-telescopic-handle-7-m-2282",
@@ -14332,7 +13772,8 @@
         "valueEn": "5 M"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 850
   },
   {
     "key": "splash-aluminum-telescopic-handle-12m",
@@ -15406,7 +14847,9 @@
         "valueEn": "ABS plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1400,
+    "brand": "MPT"
   },
   {
     "key": "mpt-wide-mouth-pool-skimmers-from-abs",
@@ -15432,7 +14875,9 @@
         "valueEn": "ABS plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1900,
+    "brand": "MPT"
   },
   {
     "key": "mpt-extended-throat-pool-skimmer-from-abs",
@@ -15445,7 +14890,9 @@
     "id": "7a0396b5777e",
     "image": "assets/products/35add5d67ef1860f.jpg",
     "specs": [],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 2100,
+    "brand": "MPT"
   },
   {
     "key": "mpt-pool-skimmers-from-plastics",
@@ -15471,7 +14918,9 @@
         "valueEn": "ABS plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 2400,
+    "brand": "MPT"
   },
   {
     "key": "gemas-standard-pool-skimmer-from-abs",
@@ -15601,135 +15050,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-check-valve-15-from-abs",
-    "name": "سبلاش شيك بلف شفاف 1.5 بوصة من بلاستك اي بي اس",
-    "code": "95223004",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/product/95223004-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-check-valve-15-from-abs",
-    "category": "pool-accessories-fittings",
-    "nameEn": "SPLASH Check Valve 1.5\" From ABS",
-    "id": "e5ffe9f9b390",
-    "image": "assets/products/830a3a1e4d864ffe.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "شيك بلف",
-        "valueEn": "Check Valve"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستك اي بي اس",
-        "valueEn": "ABS"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "1.5 بوصة",
-        "valueEn": "1.5\""
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "check-valve-50-mm-from-abs",
-    "name": "شيك بلف شف50 مم من بلاستك اي بي اس",
-    "code": "",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/check-3-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/check-valve-50-mm-from-abs",
-    "category": "pool-accessories-fittings",
-    "nameEn": "Check Valve 50 mm From ABS",
-    "id": "ff55f324f6ed",
-    "image": "assets/products/2577a3c0857b2d0c.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "شيك بلف",
-        "valueEn": "Check Valve"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستك اي بي اس",
-        "valueEn": "ABS"
-      },
-      {
-        "label": "التوصيل",
-        "labelEn": "Connection",
-        "value": "50مم",
-        "valueEn": "50mm"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "splash-check-valve-2-from-abs",
-    "name": "سبلاش شيك بلف شفاف 2 بوصة من بلاستك اي بي اس",
-    "code": "95224002",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/product/95224002-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-check-valve-2-from-abs",
-    "category": "pool-accessories-fittings",
-    "nameEn": "SPLASH Check Valve 2\" From ABS",
-    "id": "ecda427d2e32",
-    "image": "assets/products/a6495b84b4650d2a.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "شيك بلف",
-        "valueEn": "Check Valve"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستك اي بي اس",
-        "valueEn": "ABS"
-      },
-      {
-        "label": "الأبعاد",
-        "labelEn": "Dimensions",
-        "value": "2 بوصة",
-        "valueEn": "2\""
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
-    "key": "check-valve-63-mm-from-abs",
-    "name": "شيك بلف شف63 مم من بلاستك اي بي اس",
-    "code": "",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/check-1-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/check-valve-63-mm-from-abs",
-    "category": "pool-accessories-fittings",
-    "nameEn": "Check Valve 63 mm From ABS",
-    "id": "2943a02f5f91",
-    "image": "assets/products/4b84ae31e242e4f0.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "شيك بلف",
-        "valueEn": "Check Valve"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستك اي بي اس",
-        "valueEn": "ABS"
-      },
-      {
-        "label": "التوصيل",
-        "labelEn": "Connection",
-        "value": "63مم",
-        "valueEn": "63mm"
-      }
-    ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1400
   },
   {
     "key": "cipu-circuler-abs-main-drain-1-12-female-threaded",
@@ -15767,7 +15089,8 @@
         "valueEn": "1.5\""
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1200
   },
   {
     "key": "gemas-main-drains-from-abs-plastic-186242-mm",
@@ -15955,7 +15278,8 @@
         "valueEn": "Geniric"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 500
   },
   {
     "key": "gemas-4",
@@ -16057,7 +15381,8 @@
         "valueEn": "63 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 250
   },
   {
     "key": "splash-floor-inlet-63-mm-from-abs-2",
@@ -16089,7 +15414,8 @@
         "valueEn": "63 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 365
   },
   {
     "key": "splash-wall-inlet-50-mm-from-abs",
@@ -16121,7 +15447,8 @@
         "valueEn": "50 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 200
   },
   {
     "key": "splash-wall-inlet-50-mm-from-abs-2",
@@ -16217,7 +15544,8 @@
         "valueEn": "50 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 375
   },
   {
     "key": "splash-vacuum-inlet-plug-63-mm-from-abs",
@@ -16249,7 +15577,8 @@
         "valueEn": "63 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 62
   },
   {
     "key": "splash-vacuum-inlet-63-mm-from-abs",
@@ -16281,7 +15610,8 @@
         "valueEn": "63 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 90
   },
   {
     "key": "splash-liner-vacuum-inlet-63-mm-from-abs",
@@ -16313,7 +15643,8 @@
         "valueEn": "63 mm"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 325
   },
   {
     "key": "gemas-floor-inlets-from-abs-plastic-conical-lid-2-male-threaded",
@@ -16521,7 +15852,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 200
   },
   {
     "key": "splash-rock-fountain",
@@ -16547,7 +15879,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1700
   },
   {
     "key": "splash-grecian-fountain",
@@ -16573,7 +15906,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1700
   },
   {
     "key": "splash-sleeping-woman-shape-thermometer",
@@ -16599,7 +15933,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 200
   },
   {
     "key": "splash-sleeping-man-shape-thermometer",
@@ -16625,7 +15960,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 200
   },
   {
     "key": "splash-duck-thermometer",
@@ -16651,7 +15987,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 200
   },
   {
     "key": "cipu-white-thermometer",
@@ -16695,7 +16032,8 @@
         "valueEn": "CIPU"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 220
   },
   {
     "key": "stainless-steel-sensor-thermometer",
@@ -16745,7 +16083,8 @@
         "valueEn": "CIPU"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 350
   },
   {
     "key": "splash-waterproof-digital-temperature-thermometer",
@@ -16771,7 +16110,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 350
   },
   {
     "key": "splash-chlorine-dispenser-from-plastic-9",
@@ -16797,7 +16137,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 420
   },
   {
     "key": "splash-air-nozzle-from-plastic",
@@ -16823,7 +16164,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 160
   },
   {
     "key": "splash-life-hook-from-aluminum",
@@ -16849,7 +16191,8 @@
         "valueEn": "Aluminum"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 790
   },
   {
     "key": "splash-pressure-gauge",
@@ -16875,7 +16218,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "splash-pressure-gauge-from-plastic",
@@ -16901,7 +16245,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "ball-valve-1-12-astm",
@@ -17035,7 +16380,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 1200
   },
   {
     "key": "cipu-1",
@@ -17161,7 +16507,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 300
   },
   {
     "key": "splash-wheels-vacuum-spare-parts-from-plastic-2",
@@ -17187,7 +16534,8 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 250
   },
   {
     "key": "splash-wheels-vacuum-spare-parts-from-plastic",
@@ -17213,11 +16561,12 @@
         "valueEn": "Plastic"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 325
   },
   {
     "key": "splash-butterfly-spare-parts-from-plastic",
-    "name": "سبلاش قطع غيار بنز فراشة للمكنية والشبكة والفرشاة",
+    "name": "سبلاش قطع غيار بنز فراشة للمكنسة والشبكة والفرشاة",
     "code": "97039",
     "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/productsfeature/97039-400x400.jpg",
     "source": "https://splash-egypt.com/ar/products/splash-butterfly-spare-parts-from-plastic",
@@ -17450,32 +16799,6 @@
     "englishSpecsVerified": true
   },
   {
-    "key": "splash-massage-jet-from-plastic1-12-slip",
-    "name": "مساج جيت من البلاستيك 1 / 1.5 بوصة",
-    "code": "",
-    "imageSource": "https://splash-egypt.fsn1.your-objectstorage.com/3-400x400.jpg",
-    "source": "https://splash-egypt.com/ar/products/splash-massage-jet-from-plastic1-12-slip",
-    "category": "pool-accessories-fittings",
-    "nameEn": "Massage Jet From plastic1 1/2″ slip",
-    "id": "4a8f25ba4a55",
-    "image": "assets/products/3688c03bb9cb72b1.jpg",
-    "specs": [
-      {
-        "label": "النوع",
-        "labelEn": "Type",
-        "value": "مساج جيت",
-        "valueEn": "Massage Jet"
-      },
-      {
-        "label": "الخامة",
-        "labelEn": "Material",
-        "value": "بلاستيك",
-        "valueEn": "Plastic"
-      }
-    ],
-    "englishSpecsVerified": true
-  },
-  {
     "key": "splash-massage-jet-from-plastic-1-12-slip",
     "name": "سبلاش مساج جيت من البلاستيك 1 / 1.5 بوصة",
     "code": "91234",
@@ -17635,7 +16958,9 @@
         "valueEn": "Flocculant"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 500,
+    "brand": "MPT"
   },
   {
     "key": "mpt-protector-algicide-5-liters",
@@ -17655,7 +16980,9 @@
         "valueEn": "Algaecide"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 500,
+    "brand": "MPT"
   },
   {
     "key": "mpt-pool-test-kit-for-chlorine-and-ph",
@@ -17675,7 +17002,9 @@
         "valueEn": "Pool Test"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 150,
+    "brand": "MPT"
   },
   {
     "key": "splash-pool-test-kit-refill-chlorine-and-ph",
@@ -17695,7 +17024,8 @@
         "valueEn": "Pool Test"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 100
   },
   {
     "key": "splash-pool-test-strip",
@@ -17735,7 +17065,8 @@
         "valueEn": "Algaecide"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 650
   },
   {
     "key": "gemas-pureflock-l-flocculant-5-liters",
@@ -17755,7 +17086,8 @@
         "valueEn": "Flocculant"
       }
     ],
-    "englishSpecsVerified": true
+    "englishSpecsVerified": true,
+    "price": 650
   },
   {
     "key": "gemas-pvc-ball-valve-50-mm",

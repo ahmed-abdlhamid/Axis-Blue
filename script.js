@@ -312,19 +312,21 @@ if (document.querySelector('#catalog-results')) {
     const search = document.querySelector('#product-search');
     const grid = document.querySelector('#product-grid');
     const pagination = document.querySelector('#pagination');
-    categoryFilter.value = categories.some(c => c[0] === categoryId) ? categoryId : 'all';
+    categoryFilter.value = categoryId === 'mpt' || categories.some(c => c[0] === categoryId) ? categoryId : 'all';
     search.value = params.get('q') || '';
     let currentPage = Math.max(1, Number.parseInt(params.get('page'), 10) || 1);
     const pageSize = 24;
+    const isMptItem = p => p.brand === 'MPT' || /mpt|ام بي تي|ام ب تي|إم بي تي/i.test(`${p.name} ${p.nameEn}`);
 
     function renderCatalog() {
-      const category = categories.find(c => c[0] === categoryFilter.value);
+      const isMpt = categoryFilter.value === 'mpt';
+      const category = isMpt ? null : categories.find(c => c[0] === categoryFilter.value);
       const query = search.value.trim().toLocaleLowerCase();
-      const filtered = products.filter(p => (!category || p.category === category[0]) && `${p.name} ${p.nameEn} ${p.code}`.toLocaleLowerCase().includes(query));
+      const filtered = products.filter(p => (isMpt ? isMptItem(p) : (!category || p.category === category[0])) && `${p.name} ${p.nameEn} ${p.code}`.toLocaleLowerCase().includes(query));
       const pageCount = Math.ceil(filtered.length / pageSize);
       currentPage = Math.min(currentPage, Math.max(1, pageCount));
       const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-      document.querySelector('#category-title').textContent = categoryName(category);
+      document.querySelector('#category-title').textContent = isMpt ? text('منتجات MPT (صناعة مصرية)', 'MPT Products (Made in Egypt)') : categoryName(category);
       document.querySelector('#result-count').textContent = text(`${filtered.length} منتج`, `${filtered.length} products`);
       document.querySelector('#empty-results').hidden = filtered.length !== 0;
       grid.innerHTML = visible.map(p => {
