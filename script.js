@@ -150,6 +150,8 @@ function showCartView() {
   if (!cartViewEl || !checkoutForm) return;
   cartViewEl.hidden = false;
   checkoutForm.hidden = true;
+  const backBtn = document.querySelector('#checkout-back');
+  if (backBtn) backBtn.hidden = true;
   if (cartFooterEl) cartFooterEl.hidden = readCart().length === 0;
   if (checkoutError) checkoutError.hidden = true;
 }
@@ -159,6 +161,8 @@ function showCheckoutView() {
   cartViewEl.hidden = true;
   if (cartFooterEl) cartFooterEl.hidden = true;
   checkoutForm.hidden = false;
+  const backBtn = document.querySelector('#checkout-back');
+  if (backBtn) backBtn.hidden = false;
   checkoutForm.querySelector('input[name="first_name"]')?.focus();
 }
 
@@ -482,15 +486,18 @@ backToTop.addEventListener('click', () => {
 });
 toggleBackToTop();
 
-t// Restore scroll position after switching language
+// Restore scroll position after switching language
 try {
   const savedY = sessionStorage.getItem('axis-scroll-y');
   if (savedY !== null) {
     sessionStorage.removeItem('axis-scroll-y');
     const y = Number.parseInt(savedY, 10);
     if (Number.isFinite(y) && y > 0) {
-      requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
-      setTimeout(() => window.scrollTo({ top: y, behavior: 'auto' }), 120);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const jump = () => window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      requestAnimationFrame(jump);
+      window.addEventListener('load', () => { jump(); setTimeout(jump, 150); }, { once: true });
+      setTimeout(jump, 220);
     }
   }
 } catch {}

@@ -213,7 +213,7 @@ for (const lang of ['ar','en']) {
   const cartDrawer = `<div id="cart-backdrop" class="cart-backdrop" hidden></div>
 <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
  <div class="cart-drawer-header">
-  <h2 id="cart-drawer-title">${t('سلة الشراء','Shopping Cart')}</h2>
+  <div class="cart-header-title"><button type="button" class="icon-button checkout-back-btn" id="checkout-back" hidden aria-label="${t('العودة للسلة','Back to cart')}" title="${t('العودة للسلة','Back to cart')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${en?'<path d="M19 12H5m6-6-6 6 6 6"/>':'<path d="M5 12h14m-6-6 6 6-6 6"/>'}</svg></button><h2 id="cart-drawer-title">${t('سلة الشراء','Shopping Cart')}</h2></div>
   <button type="button" class="icon-button cart-close" id="cart-close" aria-label="${t('إغلاق السلة','Close cart')}">${icon('close')}</button>
  </div>
  <div id="cart-view" class="cart-drawer-body">
@@ -221,7 +221,6 @@ for (const lang of ['ar','en']) {
   <p id="cart-empty" class="cart-empty">${t('السلة فارغة حاليًا. تصفح المنتجات وأضف ما تحتاجه.','Your cart is empty. Browse products to add items.')}</p>
  </div>
  <form id="checkout-form" class="cart-drawer-body checkout-form" hidden novalidate>
-  <button type="button" class="text-link checkout-back" id="checkout-back">${t('العودة للسلة','Back to cart')}</button>
   <div class="checkout-row">
    <label>${t('الاسم الأول','First name')}<input name="first_name" type="text" required autocomplete="given-name"></label>
    <label>${t('الاسم الأخير','Last name')}<input name="last_name" type="text" required autocomplete="family-name"></label>
