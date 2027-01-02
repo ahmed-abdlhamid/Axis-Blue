@@ -380,7 +380,7 @@ if (document.querySelector('#product-detail')) {
     const category = categories.find(c => c[0] === product.category);
     const name = productName(product);
     const description = category[english ? 4 : 3];
-    const message = text(`مرحباً AXIS Blue، أود معرفة تفاصيل ${product.name} (الكود: ${product.code}).`,`Hello AXIS Blue, I would like details about ${product.nameEn} (code: ${product.code}).`);
+    const message = text(`مرحباً Axis Blue، أود معرفة تفاصيل ${product.name} (الكود: ${product.code}).`,`Hello Axis Blue, I would like details about ${product.nameEn} (code: ${product.code}).`);
     const whatsapp = 'https://wa.me/201034031505?text=' + encodeURIComponent(message);
     const hasPrice = Number(product.price) > 0;
     const buyBox = hasPrice ? `<div class="detail-price-row"><span class="detail-price">${escapeHTML(formatPrice(product.price))}</span><button type="button" class="button primary add-to-cart-btn" data-product-id="${escapeHTML(product.id)}">${text('أضف إلى السلة', 'Add to cart')}</button></div>` : '';
@@ -388,8 +388,8 @@ if (document.querySelector('#product-detail')) {
     detail.innerHTML = `<p class="breadcrumb detail-breadcrumb"><a href="${pageFile('products')}">${text('المنتجات','Products')}</a> / <a href="${pageFile('products')}?category=${product.category}">${escapeHTML(categoryName(category))}</a></p><div class="detail-layout"><figure class="detail-image"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(name)}" width="400" height="400"></figure><div class="detail-copy">${shieldBadge}<p class="intro-label">${escapeHTML(categoryName(category))}</p><h1>${escapeHTML(name)}</h1><p>${escapeHTML(description)}</p>${buyBox}<dl><div><dt>${text('كود المنتج','Product code')}</dt><dd><bdi>${escapeHTML(product.code || '—')}</bdi></dd></div><div><dt>${text('الفئة','Category')}</dt><dd>${escapeHTML(categoryName(category))}</dd></div></dl><p>${text('المواصفات المذكورة في اسم المنتج تخص هذا الموديل. تواصل معنا لمراجعة ملاءمته لاحتياجات حمام السباحة وتأكيد التفاصيل.','Specifications stated in the product name refer to this model. Contact us to review its suitability for your pool and confirm the details.')}</p><p class="catalog-note">${text('عرض المنتج لا يؤكد توافره لدى المحل. يُرجى التواصل قبل الاتفاق.','This listing does not confirm availability at the shop. Please contact us before making arrangements.')}</p></div></div>`;
     const specificationRows = (product.specs || []).map(spec => `<div><dt>${escapeHTML(english ? spec.labelEn : spec.label)}</dt><dd>${escapeHTML(english ? spec.valueEn : spec.value)}</dd></div>`).join('');
     detail.querySelector('dl').insertAdjacentHTML('beforeend', specificationRows);
-    document.title = 'AXIS Blue | ' + name;
-    const metadata = [['meta[name="description"]',`${name}. ${description}`],['meta[property="og:title"]',`AXIS Blue | ${name}`],['meta[property="og:description"]',description],['meta[name="twitter:title"]',`AXIS Blue | ${name}`],['meta[name="twitter:description"]',`${name}. ${description}`]];
+    document.title = 'Axis Blue | ' + name;
+    const metadata = [['meta[name="description"]',`${name}. ${description}`],['meta[property="og:title"]',`Axis Blue | ${name}`],['meta[property="og:description"]',description],['meta[name="twitter:title"]',`Axis Blue | ${name}`],['meta[name="twitter:description"]',`${name}. ${description}`]];
     for (const [selector, content] of metadata) document.querySelector(selector).content = content;
     document.querySelector('.contact-band .whatsapp').href = whatsapp;
     const canonical = new URL(pageFile('product'), 'https://axisblue.vercel.app/');
@@ -417,7 +417,7 @@ if (statusCard) {
   if (success) {
     stateClass = 'is-success';
     heading = text('تم استلام عملية الدفع بنجاح', 'Payment completed successfully');
-    summary = text('شكرًا لطلبك من AXIS Blue. تم تسجيل العملية، وسيتأكد التحديث النهائي تلقائيًا عبر إشعار Paymob.', 'Thank you for ordering from AXIS Blue. Your payment was submitted and final confirmation is verified via Paymob notification.');
+    summary = text('شكرًا لطلبك من Axis Blue. تم تسجيل العملية، وسيتأكد التحديث النهائي تلقائيًا عبر إشعار Paymob.', 'Thank you for ordering from Axis Blue. Your payment was submitted and final confirmation is verified via Paymob notification.');
     savePreference(CART_KEY, '[]');
     updateCartUI();
   } else if (pending) {
@@ -498,13 +498,14 @@ try {
 // Homepage header nav scroll-spy underline
 if (document.querySelector('#home')) {
   const navLinks = [...document.querySelectorAll('#navigation > a[href]')];
-  const findNav = name => navLinks.find(a => (a.getAttribute('href') || '').endsWith(name));
+  const findNav = key => navLinks.find(a => (a.getAttribute('href') || '').toLowerCase().includes(key));
   const sectionMap = [
-    ['#home', findNav('index.html')],
-    ['#services', findNav('services.html')],
-    ['#products', findNav('products.html')],
-    ['#about', findNav('about.html')],
-    ['.contact-band', findNav('contact.html')],
+    ['#home', findNav('index')],
+    ['#services', findNav('services')],
+    ['#mpt', findNav('products')],
+    ['#products', findNav('products')],
+    ['#about', findNav('about')],
+    ['.contact-band', findNav('contact')],
   ].map(([sel, link]) => [document.querySelector(sel), link]).filter(([el, link]) => el && link);
   if (sectionMap.length) {
     const setActiveNav = activeLink => {
@@ -513,11 +514,14 @@ if (document.querySelector('#home')) {
     };
     let spyTicking = false;
     const updateSpy = () => {
-      const marker = window.scrollY + 180;
-      let active = sectionMap[0][1];
-      for (const [el, link] of sectionMap) {
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top <= marker) active = link;
+      const marker = window.scrollY + Math.min(260, window.innerHeight * 0.35);
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      let active = nearBottom ? sectionMap[sectionMap.length - 1][1] : sectionMap[0][1];
+      if (!nearBottom) {
+        for (const [el, link] of sectionMap) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= marker) active = link;
+        }
       }
       setActiveNav(active);
       spyTicking = false;
@@ -528,6 +532,7 @@ if (document.querySelector('#home')) {
         requestAnimationFrame(updateSpy);
       }
     }, { passive: true });
+    window.addEventListener('resize', updateSpy, { passive: true });
     updateSpy();
   }
 }
